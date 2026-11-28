@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { usePreferencias } from '../hooks/usePreferencias'
 
-// suricato que aparece atrás do card de formação
+// suricato espiando
 export default function Suricato({ visivel }) {
   const { animar } = usePreferencias()
   const [escondido, setEscondido] = useState(false)

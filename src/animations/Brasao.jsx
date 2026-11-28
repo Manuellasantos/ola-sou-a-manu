@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { tocar } from '../services/audio'
 
-// mostra o brasão da Corvinal quando a pessoa digita "corvinal"
+// brasão da corvinal
 export default function Brasao() {
   const [aberto, setAberto] = useState(false)
 

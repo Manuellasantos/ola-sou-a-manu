@@ -1,0 +1,17 @@
+/* estilos do site, na ordem em que precisam ser carregados */
+@import './base/tokens.css';
+@import './base/base.css';
+@import './base/layout.css';
+@import './componentes/titulos.css';
+@import './componentes/colagem.css';
+@import './secoes/abertura.css';
+@import './secoes/sobre.css';
+@import './secoes/alem.css';
+@import './secoes/trajetoria.css';
+@import './secoes/tecnologias.css';
+@import './secoes/projetos.css';
+@import './secoes/analises.css';
+@import './secoes/estudos.css';
+@import './secoes/contato.css';
+@import './paginas/projeto.css';
+@import './base/animacoes.css';

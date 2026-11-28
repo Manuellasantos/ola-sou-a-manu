@@ -48,6 +48,7 @@ function desativarVLibras() {
   if (raiz) raiz.style.display = 'none'
 }
 
+// menu de acessibilidade
 export default function MenuAcessibilidade({ aberto, aoFechar }) {
   const { prefs, atualizar, restaurar, movimento } = usePreferencias()
   const dialogo = useRef(null)

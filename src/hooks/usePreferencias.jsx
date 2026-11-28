@@ -17,6 +17,7 @@ export const PADRAO = {
 
 const Contexto = createContext(null)
 
+// preferências de acessibilidade
 export function PreferenciasProvider({ children }) {
   const [prefs, setPrefs] = useState(() => ({ ...PADRAO, ...ler('prefs', {}) }))
   const [sistemaReduz, setSistemaReduz] = useState(prefereMenosMovimento)

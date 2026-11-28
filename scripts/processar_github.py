@@ -7,7 +7,7 @@ import pandas as pd
 
 from utils import PASTA_BRUTA, PASTA_PUBLICA, PROJETOS_JSON, agora_iso, ler_json, salvar_json
 
-# no Analise-AWS a pasta .venv foi enviada junto, então os bytes de lá são ignorados
+# ignora os bytes do .venv no Analise-AWS
 REPOS_COM_VENDOR = {"Analise-AWS": {"Python"}}
 
 # repositórios que não são projetos
@@ -17,7 +17,7 @@ DIAS_SEMANA = ["Seg", "Ter", "Qua", "Qui", "Sex", "Sáb", "Dom"]
 
 
 def chave_repo(nome: str) -> str:
-    """Essa função padroniza o nome do repositório."""
+    """Padroniza o nome do repositório."""
     return re.sub(r"[^a-z0-9]", "", nome.lower())
 
 
@@ -33,7 +33,7 @@ def tabela_repositorios(bruto: dict) -> pd.DataFrame:
 
 
 def tabela_linguagens(repos: pd.DataFrame) -> pd.DataFrame:
-    """Essa função monta a tabela de linguagens por repositório."""
+    """Monta a tabela de linguagens por repositório."""
     linhas = []
     for _, repo in repos.iterrows():
         reais = REPOS_COM_VENDOR.get(repo["nome"])
@@ -63,7 +63,7 @@ def resumo_linguagens(ling: pd.DataFrame, top: int = 7) -> list[dict]:
 
 
 def linha_do_tempo_repos(repos: pd.DataFrame) -> list[dict]:
-    """Essa função conta os repositórios criados por mês."""
+    """Conta os repositórios criados por mês."""
     por_mes = repos.set_index("criado_em").resample("MS").size()
     acumulado = por_mes.cumsum()
     return [
@@ -116,7 +116,7 @@ def analisar_contribuicoes(contrib: dict | None) -> dict | None:
 
 
 def contagem_catalogo(projetos: list[dict], campo: str) -> list[dict]:
-    """Essa função conta as categorias ou tecnologias dos projetos."""
+    """Conta as categorias ou tecnologias dos projetos."""
     serie = pd.Series([item for p in projetos for item in p[campo]])
     return [{"nome": nome, "projetos": int(qtd)} for nome, qtd in serie.value_counts().items()]
 

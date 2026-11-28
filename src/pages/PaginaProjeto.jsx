@@ -26,6 +26,48 @@ const Lista = ({ itens }) => (
   </ul>
 )
 
+const Tags = ({ itens }) => (
+  <ul className="card-projeto__tecs">
+    {itens.map((t) => (
+      <li key={t} className="tag">
+        {t}
+      </li>
+    ))}
+  </ul>
+)
+
+// seção extra do projeto
+function Secao({ secao }) {
+  return (
+    <Bloco titulo={secao.titulo}>
+      {secao.texto?.map((t) => (
+        <p key={t}>{t}</p>
+      ))}
+      {secao.cartoes && (
+        <div className="detalhe__cartoes">
+          {secao.cartoes.map((c) => (
+            <div key={c.titulo} className="detalhe__cartao folha">
+              <h3>{c.titulo}</h3>
+              <p>{c.texto}</p>
+            </div>
+          ))}
+        </div>
+      )}
+      {secao.formulas && (
+        <ul className="detalhe__formulas">
+          {secao.formulas.map((f) => (
+            <li key={f} className="mono">
+              {f}
+            </li>
+          ))}
+        </ul>
+      )}
+      {secao.itens && <Lista itens={secao.itens} />}
+      {secao.nota && <p className="notice">{secao.nota}</p>}
+    </Bloco>
+  )
+}
+
 export default function PaginaProjeto() {
   const { slug } = useParams()
   const p = projetoPorSlug(slug)
@@ -46,9 +88,22 @@ export default function PaginaProjeto() {
       </Link>
 
       <header className="detalhe__topo">
-        <p className="eyebrow">{rotuloTipo(p)}{p.origem ? ` · ${p.origem}` : ''}</p>
-        <h1 id="detalhe-titulo" className="section-title">{p.nome}</h1>
+        <p className="eyebrow">
+          {rotuloTipo(p)}
+          {p.ano ? ` · ${p.ano}` : ''}
+          {p.origem ? ` · ${p.origem}` : ''}
+        </p>
+        <h1 id="detalhe-titulo" className="section-title">
+          {p.nome}
+        </h1>
+        {p.subtitulo && <p className="detalhe__subtitulo">{p.subtitulo}</p>}
+        {p.categoriaRotulo && <p className="detalhe__categoria">{p.categoriaRotulo}</p>}
         <p className="lead">{p.resumo}</p>
+        {p.destaqueNumero && (
+          <p className="detalhe__numero">
+            <strong>{p.destaqueNumero.valor}</strong> {p.destaqueNumero.rotulo}
+          </p>
+        )}
         <div className="detalhe__selos">
           {p.status && <span className="badge">◐ {p.status}</span>}
           {p.conquistas.map((c) => (
@@ -64,7 +119,7 @@ export default function PaginaProjeto() {
           </a>
           {p.links.deploy ? (
             <a className="btn" href={p.links.deploy} target="_blank" rel="noreferrer">
-              <Icone nome="externo" /> Demonstração online
+              <Icone nome="externo" /> Aplicação online
             </a>
           ) : (
             <span className="muted detalhe__sem-deploy">sem demo online, mas o repositório explica tudo.</span>
@@ -74,6 +129,11 @@ export default function PaginaProjeto() {
               <Icone nome="figma" /> Figma
             </a>
           )}
+          {p.links.extras?.map((l) => (
+            <a key={l.url} className="btn" href={l.url} target="_blank" rel="noreferrer">
+              <Icone nome="externo" /> {l.rotulo}
+            </a>
+          ))}
         </div>
       </header>
 
@@ -94,56 +154,80 @@ export default function PaginaProjeto() {
 
       <div className="detalhe__grade">
         <div className="detalhe__principal">
-          <Bloco titulo="Contexto" quando={d.contexto}>
+          <Bloco titulo="Visão geral" quando={d.contexto}>
             <p>{d.contexto}</p>
           </Bloco>
-          <Bloco titulo="Problema" quando={d.problema}>
+          <Bloco titulo="Contexto e problema" quando={d.problema}>
             <p>{d.problema}</p>
           </Bloco>
           <Bloco titulo="Objetivo" quando={d.objetivo}>
             <p>{d.objetivo}</p>
           </Bloco>
-          <Bloco titulo="Metodologia e arquitetura" quando={d.metodologia}>
-            <p>{d.metodologia}</p>
-            {(d.arquitetura === 'medalhao' || d.arquitetura === 'etl') && <Pipeline key={p.slug} tipo={d.arquitetura} />}
+          <Bloco titulo="Minha atuação" quando={d.atuacao?.length}>
+            <div className="detalhe__atuacao">
+              {d.atuacao?.map((a) => (
+                <div key={a.titulo}>
+                  <h3>{a.titulo}</h3>
+                  <p>{a.texto}</p>
+                </div>
+              ))}
+            </div>
+          </Bloco>
+          <Bloco titulo="Desenvolvimento e metodologia" quando={d.metodologia || d.etapas}>
+            {d.metodologia && <p>{d.metodologia}</p>}
+            {d.etapas && <Pipeline key={p.slug} etapas={d.etapas} />}
           </Bloco>
           <Bloco titulo="Tratamento dos dados" quando={d.tratamento?.length}>
-            <Lista itens={d.tratamento} />
+            <Lista itens={d.tratamento ?? []} />
           </Bloco>
-          <Bloco titulo="Funcionalidades" quando={d.funcionalidades?.length}>
-            <Lista itens={d.funcionalidades} />
+          {d.secoes?.map((s) => (
+            <Secao key={s.titulo} secao={s} />
+          ))}
+          <Bloco titulo={d.funcionalidadesTitulo ?? 'Funcionalidades'} quando={d.funcionalidades?.length}>
+            {d.funcionalidadesNota && <p className="muted">{d.funcionalidadesNota}</p>}
+            <Lista itens={d.funcionalidades ?? []} />
           </Bloco>
           <Bloco titulo="Cálculos e análises" quando={d.calculos?.length}>
-            <Lista itens={d.calculos} />
+            <Lista itens={d.calculos ?? []} />
           </Bloco>
-          <Bloco titulo="Resultados" quando={d.resultados}>
-            <p>{d.resultados}</p>
+          <Bloco titulo="Resultados e entregas" quando={d.resultados || d.entregas?.length}>
+            {d.resultados && <p>{d.resultados}</p>}
+            {d.entregas && <Lista itens={d.entregas} />}
           </Bloco>
           <Bloco titulo="Limitações" quando={d.limitacoes?.length}>
-            <Lista itens={d.limitacoes} />
+            <Lista itens={d.limitacoes ?? []} />
           </Bloco>
           <Bloco titulo="Aprendizados" quando={d.aprendizados?.length}>
-            <Lista itens={d.aprendizados} />
+            <Lista itens={d.aprendizados ?? []} />
           </Bloco>
         </div>
 
         <aside className="detalhe__lateral folha fita">
-          <h2>Minha contribuição</h2>
+          <h2>Minha função</h2>
           <p>{d.contribuicao}</p>
+          {d.minhaStack?.length > 0 && (
+            <>
+              <h2>O que eu usei diretamente</h2>
+              <Tags itens={d.minhaStack} />
+            </>
+          )}
           {d.fontes?.length > 0 && (
             <>
               <h2>Fontes de dados</h2>
               <Lista itens={d.fontes} />
             </>
           )}
-          <h2>Tecnologias</h2>
-          <ul className="card-projeto__tecs">
-            {p.tecnologias.map((t) => (
-              <li key={t} className="tag">
-                {t}
-              </li>
-            ))}
-          </ul>
+          <h2>{d.stack ? 'Tecnologias do projeto' : 'Tecnologias'}</h2>
+          {d.stack ? (
+            d.stack.map((g) => (
+              <div key={g.grupo} className="detalhe__stack">
+                <h3 className="mono">{g.grupo}</h3>
+                <Tags itens={g.itens} />
+              </div>
+            ))
+          ) : (
+            <Tags itens={p.tecnologias} />
+          )}
           <h2>Categorias</h2>
           <ul className="card-projeto__cats">
             {p.categorias.map((c) => (

@@ -16,7 +16,7 @@ def gerar_dados(rng: np.random.Generator) -> np.ndarray:
 
 
 def iniciar_aleatorio(dados: np.ndarray, k: int, rng: np.random.Generator) -> np.ndarray:
-    """Essa função sorteia os centróides iniciais."""
+    """Sorteia os centróides iniciais."""
     return dados[rng.choice(len(dados), size=k, replace=False)].copy()
 
 
@@ -41,7 +41,7 @@ def kmeans(dados: np.ndarray, k: int, rng: np.random.Generator) -> list[dict]:
 
 
 def pontos_borboleta(n: int) -> np.ndarray:
-    """Essa função calcula os pontos da curva da borboleta."""
+    """Calcula os pontos da curva da borboleta."""
     theta = np.linspace(0, 12 * np.pi, n)
     r = np.exp(np.sin(theta)) - 2 * np.cos(4 * theta) + np.sin((2 * theta - np.pi) / 24) ** 5
     x, y = r * np.sin(theta), -r * np.cos(theta)

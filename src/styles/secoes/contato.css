@@ -1,0 +1,89 @@
+/* contato */
+.epilogo {
+  overflow: hidden;
+  padding-bottom: 200px;
+}
+.epilogo__nota {
+  transform: rotate(-2deg);
+}
+.epilogo__titulo {
+  font-size: clamp(3rem, 10vw, 8rem);
+  font-weight: 900;
+  line-height: 0.95;
+  max-width: 12ch;
+}
+.epilogo__texto {
+  font-size: 1.15rem;
+  color: var(--text-2);
+  max-width: 52ch;
+}
+.epilogo__links {
+  list-style: none;
+  padding: 0;
+  margin: 40px 0 0;
+  border-top: 2px solid var(--off);
+}
+.epilogo__links li {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  border-bottom: 2px solid var(--line-strong);
+  padding: 14px 0;
+}
+.epilogo__links a {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.5rem, 4.5vw, 3rem);
+  color: var(--off);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: color 0.2s, transform 0.3s var(--mola);
+}
+.epilogo__links a:hover {
+  color: var(--rosa-medio);
+  transform: translateX(8px);
+}
+.epilogo__links a::after {
+  content: ' ↗';
+  font-size: 0.55em;
+  color: var(--rosa-medio);
+}
+.epilogo__copiar {
+  border: 2px solid var(--off);
+  border-radius: 999px;
+  background: none;
+  padding: 4px 12px;
+}
+.epilogo__estrela {
+  width: 160px;
+  right: 6%;
+  top: 80px;
+}
+.balao {
+  position: absolute;
+  right: 12%;
+  bottom: 20px;
+  width: 44px;
+  background: none;
+  border: 0;
+  padding: 0;
+  animation: flutuar 5s ease-in-out infinite;
+  transition: bottom 1.4s var(--ease), opacity 1.4s;
+}
+.balao--subiu {
+  bottom: 80%;
+  opacity: 0;
+}
+.balao__frase {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  color: #ff6b7d;
+  min-height: 1.5em;
+  margin-top: 32px;
+  opacity: 0;
+  transition: opacity 0.8s;
+}
+.balao__frase--visivel {
+  opacity: 1;
+}

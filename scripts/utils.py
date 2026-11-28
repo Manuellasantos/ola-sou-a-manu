@@ -21,12 +21,12 @@ PALETA = {
 
 
 def agora_iso() -> str:
-    """Essa função retorna a data e hora atual."""
+    """Retorna a data e hora atual."""
     return datetime.now(timezone.utc).replace(microsecond=0).isoformat()
 
 
 def salvar_json(dados, caminho: Path) -> None:
-    """Essa função salva os dados em um arquivo json."""
+    """Salva os dados em um arquivo json."""
     caminho.parent.mkdir(parents=True, exist_ok=True)
     with open(caminho, "w", encoding="utf-8") as arquivo:
         json.dump(dados, arquivo, ensure_ascii=False, separators=(",", ":"))

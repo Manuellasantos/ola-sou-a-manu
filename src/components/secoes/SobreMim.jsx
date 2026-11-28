@@ -1,18 +1,19 @@
 import Suricato from '../../animations/Suricato'
 import { useNaTela } from '../../hooks/useNaTela'
 import { perfil } from '../../services/data'
-import Capitulo from '../Capitulo'
+import TituloSecao from '../TituloSecao'
 import { Estrela, Rasgo } from '../Colagem'
 
-export default function QuemSou() {
+// sobre mim
+export default function SobreMim() {
   const [ref, visivel] = useNaTela()
 
   return (
     <section id="sobre" className="section tema-rosa sobre-secao" aria-labelledby="sobre-titulo">
       <div className={`wrap reveal ${visivel ? 'is-visible' : ''}`} ref={ref}>
-        <Capitulo numero="01" id="sobre-titulo">
+        <TituloSecao numero="01" id="sobre-titulo">
           Sobre <span className="destaque">mim</span>
-        </Capitulo>
+        </TituloSecao>
 
         <div className="sobre">
           <div className="sobre__texto">

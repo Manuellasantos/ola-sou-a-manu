@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { usePreferencias } from '../hooks/usePreferencias'
 
-// gato que anda em cima dos projetos
+// gatinho andando nos projetos
 export default function Gato({ alvoRef }) {
   const { animar } = usePreferencias()
   const [x, setX] = useState(40)

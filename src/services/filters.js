@@ -1,11 +1,13 @@
-// funções dos filtros de projetos
+// filtros dos projetos
 
 export const ORDEM_CATEGORIAS = [
   'Análise de Dados',
   'Ciência de Dados',
   'Engenharia de Dados',
   'Business Intelligence',
+  'Estatística Aplicada',
   'Inteligência Artificial',
+  'Engenharia de Prompts',
   'Machine Learning',
   'Infraestrutura e Cloud Computing',
   'Desenvolvimento Frontend',
@@ -14,6 +16,7 @@ export const ORDEM_CATEGORIAS = [
   'Banco de Dados',
   'Geoprocessamento',
   'UI/UX Design',
+  'Gestão de Projetos',
   'Impacto Social',
 ]
 
@@ -33,7 +36,7 @@ export const FILTROS_VAZIOS = {
   status: '',
 }
 
-// retorna só as categorias que têm projetos
+// só categorias com projetos
 export function categoriasDisponiveis(projetos) {
   const usadas = new Set(projetos.flatMap((p) => p.categorias))
   return ORDEM_CATEGORIAS.filter((c) => usadas.has(c))

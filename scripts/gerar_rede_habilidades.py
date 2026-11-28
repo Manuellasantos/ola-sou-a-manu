@@ -10,10 +10,36 @@ ITERACOES = 400
 
 # grupo das tecnologias que não estão no perfil
 GRUPOS_EXTRAS = {
-    "Dados": ["Unity Catalog", "AI/BI Dashboard", "scikit-learn", "Chart.js", "PostgreSQL", "Leaflet", "OpenStreetMap", "OSRM"],
-    "Desenvolvimento": ["Ionic", "EJS", "Tailwind CSS", "Google Gemini API", "Pytest"],
-    "Ferramentas": ["Vercel", "Render", "GitHub Pages", "AWS", "VLibras"],
+    "Dados": [
+        "PySpark", "Spark SQL", "Databricks AI/BI", "Databricks Notebooks", "Unity Catalog", "scikit-learn", "SciPy",
+        "Statsmodels", "Chart.js", "PostgreSQL", "Leaflet", "OpenStreetMap", "Stadia Maps", "Google Maps", "CSV", "XLSX", "JSON",
+    ],
+    "Desenvolvimento": [
+        "Android", "Ionic", "EJS", "Jinja2", "Tailwind CSS", "Lucide", "React Router", "React Icons", "Sequelize", "Prisma",
+        "JWT", "Resend", "Swagger", "Google Gemini API", "Pytest", "Unittest", "Vitest", "Supertest",
+    ],
+    "Ferramentas": [
+        "Notion", "Google Docs", "Canva", "Claude Code", "Databricks Assistant", "Databricks Genie", "GitHub", "Vercel", "Render",
+        "Netlify", "Aiven", "Streamlit Community Cloud", "GitHub Pages", "VLibras",
+        "Amazon S3", "Amazon EC2", "Amazon RDS", "AWS Graviton",
+    ],
 }
+
+
+# tecnologias que mais importam para quem está avaliando meu perfil
+RELEVANTES = [
+    "Python", "SQL", "JavaScript", "TypeScript",
+    "Pandas", "NumPy", "Matplotlib", "Plotly", "Streamlit", "scikit-learn", "Statsmodels",
+    "Apache Spark", "PySpark", "Databricks", "Unity Catalog", "Databricks AI/BI", "ETL", "Excel", "PostgreSQL", "MySQL",
+    "Google Gemini API", "Claude Code",
+    "Flask", "FastAPI", "Node.js", "React",
+    "Amazon S3", "Amazon EC2", "Amazon RDS", "Git", "Figma",
+]
+
+
+def principais(projeto: dict) -> list[str]:
+    """Retorna as tecnologias relevantes do projeto."""
+    return [t for t in projeto["tecnologias"] if t in RELEVANTES]
 
 
 def grupo_da_tecnologia(tecnologia: str, habilidades: dict) -> str:
@@ -55,7 +81,7 @@ def main() -> None:
     projetos = ler_json(PROJETOS_JSON)
     habilidades = ler_json(RAIZ / "src" / "data" / "profile.json")["habilidades"]
 
-    tecnologias = sorted({t for p in projetos for t in p["tecnologias"]})
+    tecnologias = sorted({t for p in projetos for t in principais(p)})
     nos = [{"id": p["slug"], "rotulo": p["nome"].split(" — ")[0], "tipo": "projeto"} for p in projetos]
     nos += [
         {
@@ -63,12 +89,12 @@ def main() -> None:
             "rotulo": t,
             "tipo": "tecnologia",
             "grupo": grupo_da_tecnologia(t, habilidades),
-            "projetos": sum(t in p["tecnologias"] for p in projetos),
+            "projetos": sum(t in principais(p) for p in projetos),
         }
         for t in tecnologias
     ]
     indice = {no["id"]: i for i, no in enumerate(nos)}
-    arestas = [(indice[f"tec:{t}"], indice[p["slug"]]) for p in projetos for t in p["tecnologias"]]
+    arestas = [(indice[f"tec:{t}"], indice[p["slug"]]) for p in projetos for t in principais(p)]
 
     pos = fruchterman_reingold(len(nos), np.array(arestas), np.random.default_rng(SEMENTE))
     for no, (x, y) in zip(nos, pos):

@@ -26,7 +26,7 @@ def main() -> None:
     pontos -= pontos.mean(axis=0)
     pontos /= np.abs(pontos).max()
 
-    # cor de cada ponto: mais forte no meio da flor
+    # cor dos pontos
     raio = np.linalg.norm(pontos[:, :2], axis=1)
     tom = 1 - raio / raio.max()
 

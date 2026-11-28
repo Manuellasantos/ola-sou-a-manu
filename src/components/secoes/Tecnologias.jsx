@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { useDados } from '../../hooks/useDados'
 import { useNaTela } from '../../hooks/useNaTela'
 import { perfil, projetoPorSlug } from '../../services/data'
-import Capitulo from '../Capitulo'
+import TituloSecao from '../TituloSecao'
 
 const L = 1000
 const A = 640
@@ -19,7 +19,7 @@ function Marcador({ forma, x, y, r, ...props }) {
   return <circle cx={x} cy={y} r={r} {...props} />
 }
 
-// aranha que desce até a tecnologia escolhida
+// aranha
 function Aranha({ x, y }) {
   return (
     <g className="aranha" style={{ transform: `translate(${x}px, ${y}px)` }} aria-hidden="true">
@@ -39,7 +39,8 @@ function Aranha({ x, y }) {
   )
 }
 
-export default function Habilidades() {
+// tecnologias
+export default function Tecnologias() {
   const [ref, visivel] = useNaTela()
   const { dados, erro } = useDados('rede', visivel)
   const [selecionada, setSelecionada] = useState('tec:Python')
@@ -62,9 +63,9 @@ export default function Habilidades() {
   return (
     <section id="tecnologias" className="section tema-preto" aria-labelledby="hab-titulo">
       <div className={`wrap reveal ${visivel ? 'is-visible' : ''}`} ref={ref}>
-        <Capitulo numero="04" nota="escolhe uma e a aranha vai até lá" id="hab-titulo">
+        <TituloSecao numero="04" nota="escolhe uma e a aranha vai até lá" id="hab-titulo">
           Tecnologias que <span className="destaque">utilizo</span>
-        </Capitulo>
+        </TituloSecao>
         <p className="secao-intro">Cada fio liga uma tecnologia a um projeto em que eu usei ela.</p>
 
         <div className="habilidades">

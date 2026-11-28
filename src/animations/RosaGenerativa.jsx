@@ -11,7 +11,7 @@ function hexParaRgb(hex) {
   return [(n >> 16) & 255, (n >> 8) & 255, n & 255]
 }
 
-// rosa feita de partículas
+// rosa de partículas
 export default function RosaGenerativa() {
   const canvasRef = useRef(null)
   const [areaRef, visivel] = useNaTela({ umaVez: false, limiar: 0 })
@@ -109,7 +109,7 @@ export default function RosaGenerativa() {
         ctx.fill()
       }
 
-      // liga as partículas perto do cursor
+      // linhas perto do cursor
       if (animar && mouse.x > 0) {
         const perto = projetados.filter(([sx, sy]) => (sx - mouse.x) ** 2 + (sy - mouse.y) ** 2 < 12000).slice(0, 60)
         ctx.strokeStyle = `rgba(${cores[4].join(',')},0.3)`

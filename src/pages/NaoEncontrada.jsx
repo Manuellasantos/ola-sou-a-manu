@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 
+// página 404
 export default function NaoEncontrada() {
   return (
     <section className="section">

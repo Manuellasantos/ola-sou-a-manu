@@ -1,7 +1,7 @@
-// elementos de colagem do site
+// elementos da colagem
 import { useDados } from '../hooks/useDados'
 
-// estrela com pontas irregulares
+// estrela
 export function Estrela({ pontas = 9, semente = 1, cor = 'var(--preto)', className = '', ...props }) {
   let s = semente
   const aleatorio = () => {
@@ -21,7 +21,7 @@ export function Estrela({ pontas = 9, semente = 1, cor = 'var(--preto)', classNa
   )
 }
 
-// faixa com texto correndo
+// faixa animada
 export function Faixa({ itens, invertida = false, tema = 'preto' }) {
   const linha = [...itens, ...itens]
   return (
@@ -41,8 +41,8 @@ export function Faixa({ itens, invertida = false, tema = 'preto' }) {
   )
 }
 
-// borda de papel rasgado
-export function Rasgo({ cor = 'var(--off)', semente = 3, virado = false }) {
+// papel rasgado
+export function Rasgo({ cor = 'var(--off)', semente = 3 }) {
   let s = semente
   const pts = ['0,40']
   for (let x = 0; x <= 100; x += 2.5) {
@@ -51,7 +51,7 @@ export function Rasgo({ cor = 'var(--off)', semente = 3, virado = false }) {
   }
   pts.push('100,40')
   return (
-    <div className={`rasgo ${virado ? 'rasgo--virado' : ''}`} aria-hidden="true">
+    <div className="rasgo" aria-hidden="true">
       <svg viewBox="0 0 100 40" preserveAspectRatio="none">
         <polygon points={pts.join(' ')} fill={cor} />
       </svg>
@@ -59,7 +59,7 @@ export function Rasgo({ cor = 'var(--off)', semente = 3, virado = false }) {
   )
 }
 
-// seta desenhada à mão
+// seta
 export function SetaMao({ className = '', d = 'M6 10 C 40 0, 80 30, 92 70 M78 60 L92 72 L98 54' }) {
   return (
     <svg viewBox="0 0 104 80" className={`seta-mao ${className}`} aria-hidden="true">
@@ -68,42 +68,16 @@ export function SetaMao({ className = '', d = 'M6 10 C 40 0, 80 30, 92 70 M78 60
   )
 }
 
-// adesivos com gráficos
+// adesivos de gráficos
 
-function Adesivo({ titulo, nota, className = '', children }) {
+function Adesivo({ titulo, className = '', children }) {
   return (
     <figure className={`adesivo ${className}`}>
       {children}
       <figcaption>
         <span className="adesivo__titulo">{titulo}</span>
-        {nota && <span className="adesivo__nota">{nota}</span>}
       </figcaption>
     </figure>
-  )
-}
-
-export function AdesivoTabela({ className }) {
-  const { dados } = useDados('arte')
-  if (!dados) return null
-  return (
-    <Adesivo titulo="linguagens nos meus repositórios" className={className}>
-      <table className="adesivo__tabela">
-        <thead>
-          <tr>
-            <th scope="col">linguagem</th>
-            <th scope="col">repos</th>
-          </tr>
-        </thead>
-        <tbody>
-          {dados.github.linguagens.map(([l, n]) => (
-            <tr key={l}>
-              <td>{l}</td>
-              <td>{n}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </Adesivo>
   )
 }
 
@@ -125,22 +99,6 @@ export function AdesivoBarras({ className }) {
             </g>
           )
         })}
-      </svg>
-    </Adesivo>
-  )
-}
-
-export function AdesivoLinha({ className }) {
-  const { dados } = useDados('arte')
-  if (!dados) return null
-  const v = dados.github.acumulado
-  const max = Math.max(...v)
-  const d = v.map((y, i) => `${i ? 'L' : 'M'}${6 + (i / (v.length - 1)) * 128} ${70 - (y / max) * 60}`).join(' ')
-  return (
-    <Adesivo titulo="repositórios acumulados" className={className}>
-      <svg viewBox="0 0 140 78" role="img" aria-label={`Linha de repositórios acumulados, de ${v[0]} até ${max}`}>
-        <path d={d} fill="none" stroke="var(--rosa)" strokeWidth="3" strokeLinejoin="round" />
-        <circle cx="134" cy={70 - 60} r="4" fill="var(--preto)" />
       </svg>
     </Adesivo>
   )

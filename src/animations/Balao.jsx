@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { tocar } from '../services/audio'
 
-// balão vermelho escondido no contato
+// balão vermelho
 export default function Balao() {
   const [aberto, setAberto] = useState(false)
 

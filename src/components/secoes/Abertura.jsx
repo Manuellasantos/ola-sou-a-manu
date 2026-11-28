@@ -4,7 +4,7 @@ import { perfil } from '../../services/data'
 import { AdesivoBarras, Estrela, Faixa, SetaMao } from '../Colagem'
 import Icone from '../Icone'
 
-// estilo de cada letra do nome
+// letras do nome
 const ESTILOS = ['rosa', 'preto', 'contorno', 'pastel', 'branco', 'rosa', 'preto', 'contorno']
 
 function NomeRecortado({ nome }) {
@@ -22,6 +22,7 @@ function NomeRecortado({ nome }) {
 const FAIXA_1 = ['Ciência de Dados', 'Engenharia de Dados', 'Análise de Dados', 'Inteligência Artificial', 'Fatec Sebrae', 'São Paulo']
 const FAIXA_2 = ['Python', 'SQL', 'Pandas', 'NumPy', 'Databricks', 'Spark', 'Plotly', 'Streamlit', 'React', 'Git']
 
+// início
 export default function Abertura() {
   return (
     <>

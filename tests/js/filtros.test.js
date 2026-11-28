@@ -16,9 +16,16 @@ describe('catálogo de projetos', () => {
     projetos.forEach((p) => expect(p.links.github).toMatch(/^https:\/\/github\.com\//))
   })
 
+  it('cards com tecnologias principais têm de 4 a 6 itens', () => {
+    projetos.filter((p) => p.tecnologiasCard).forEach((p) => {
+      expect(p.tecnologiasCard.length).toBeGreaterThanOrEqual(4)
+      expect(p.tecnologiasCard.length).toBeLessThanOrEqual(6)
+    })
+  })
+
   it('não tem link de deploy inventado', () => {
     const semDeploy = projetos.filter((p) => !p.links.deploy).map((p) => p.slug)
-    expect(semDeploy.sort()).toEqual(['analise-aws', 'dashboard-excel', 'lavanderia', 'voebem'])
+    expect(semDeploy.sort()).toEqual(['analise-aws', 'dashboard-excel', 'voebem'])
   })
 })
 
@@ -52,6 +59,6 @@ describe('filtros', () => {
   })
 
   it('filtra por status conhecido', () => {
-    expect(filtrar({ status: 'MVP' }).map((p) => p.slug)).toEqual(['vagalume'])
+    expect(filtrar({ status: 'MVP publicado' }).map((p) => p.slug)).toEqual(['vagalume'])
   })
 })

@@ -7,9 +7,7 @@ def resumo_github() -> dict:
     gh = ler_json(PASTA_PUBLICA / "github.json")
     contrib = gh.get("contribuicoes") or {}
     return {
-        "linguagens": [[l["linguagem"], l["repos"]] for l in sorted(gh["linguagens"], key=lambda l: -l["repos"])[:3]],
         "semana": [[d["dia"], d["total"]] for d in contrib.get("por_dia_semana", [])],
-        "acumulado": [m["acumulado"] for m in gh["repos_por_mes"]],
     }
 
 

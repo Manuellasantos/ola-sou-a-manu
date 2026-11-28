@@ -1,4 +1,4 @@
-// funções de áudio do site
+// áudio do site
 import { TRILHAS } from '../config/audio'
 import { asset } from '../config/site'
 
@@ -28,7 +28,7 @@ export function configurarAudio({ ativo, volume: novoVolume }) {
   if (mestre) mestre.gain.setTargetAtTime(ativo ? volume : 0, contexto.currentTime, 0.05)
 }
 
-// controla o volume com fade-in e fade-out
+// fade-in e fade-out
 function envelope(ctx, inicio, duracao, pico = 1, ataque = 0.02) {
   const g = ctx.createGain()
   g.gain.setValueAtTime(0, inicio)

@@ -9,7 +9,7 @@ export const rotuloTipo = (p) =>
     .filter(Boolean)
     .join(' · ')
 
-// tamanho e cor dos cards em destaque
+// cards em destaque
 const LAYOUT = {
   1: { tamanho: 'bento--xl', tema: 'tema-preto' },
   2: { tamanho: 'bento--largo', tema: 'tema-rosa' },
@@ -18,7 +18,7 @@ const LAYOUT = {
 }
 const TEMAS_ROTATIVOS = ['', 'tema-rosa', '', 'tema-preto', 'tema-rosa', '']
 
-// mostra o print do projeto numa moldura de navegador ou celular
+// moldura do print
 function Mockup({ projeto }) {
   const img = projeto.imagens[0]
   if (!img) return <CapaProjeto projeto={projeto} />
@@ -41,6 +41,7 @@ function Mockup({ projeto }) {
   )
 }
 
+// card do projeto
 export default function CardProjeto({ projeto: p, numero }) {
   const layout = LAYOUT[p.destaque] ?? { tamanho: '', tema: TEMAS_ROTATIVOS[numero % TEMAS_ROTATIVOS.length] }
   return (
@@ -75,14 +76,13 @@ export default function CardProjeto({ projeto: p, numero }) {
             </p>
           ))}
           <p className="peca__resumo">{p.resumo}</p>
-          <p className="peca__categorias">{p.categorias.slice(0, 3).join(' / ')}</p>
+          <p className="peca__categorias">{p.categoriaRotulo ?? p.categorias.slice(0, 3).join(' / ')}</p>
           <ul className="peca__tags" aria-label="Tecnologias">
-            {p.tecnologias.slice(0, 6).map((t) => (
+            {(p.tecnologiasCard ?? p.tecnologias).slice(0, 6).map((t) => (
               <li key={t} className="tag">
                 {t}
               </li>
             ))}
-            {p.tecnologias.length > 6 && <li className="tag">+{p.tecnologias.length - 6}</li>}
           </ul>
           <p className="peca__links">
             <Link to={`/projeto/${p.slug}`} className="btn btn-sm btn-primary">

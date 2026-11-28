@@ -1,12 +1,13 @@
 import { useNaTela } from '../../hooks/useNaTela'
 import { perfil } from '../../services/data'
-import Capitulo from '../Capitulo'
+import TituloSecao from '../TituloSecao'
 import Icone from '../Icone'
 import { Estrela, Rasgo } from '../Colagem'
 
 // ícone de cada item
 const ICONES = ['pena', 'gato', 'chapeu', 'livro', 'rosa', 'pegada', 'peca', 'sorvete', 'onda', 'pena', 'livro', 'gato', 'onda']
 
+// além da tecnologia
 export default function AlemDaTecnologia() {
   const [ref, visivel] = useNaTela()
   const ficha = perfil.ficha.filter(([campo]) => !['Nome', 'Idade', 'Habitat', 'Estuda'].includes(campo))
@@ -14,9 +15,9 @@ export default function AlemDaTecnologia() {
   return (
     <section id="alem" className="section tema-pink alem-secao" aria-labelledby="alem-titulo">
       <div className={`wrap reveal ${visivel ? 'is-visible' : ''}`} ref={ref}>
-        <Capitulo numero="02" id="alem-titulo">
+        <TituloSecao numero="02" id="alem-titulo">
           Além da tecnologia
-        </Capitulo>
+        </TituloSecao>
         <p className="alem__abertura">{perfil.alem.abertura}</p>
         <p className="alem__texto">{perfil.alem.texto}</p>
 

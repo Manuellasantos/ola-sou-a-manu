@@ -1,17 +1,17 @@
 import { useEffect } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import Abertura from '../components/secoes/Abertura'
-import Caminho from '../components/secoes/Caminho'
-import Epilogo from '../components/secoes/Epilogo'
-import Habilidades from '../components/secoes/Habilidades'
+import SobreMim from '../components/secoes/SobreMim'
 import AlemDaTecnologia from '../components/secoes/AlemDaTecnologia'
+import Trajetoria from '../components/secoes/Trajetoria'
+import Tecnologias from '../components/secoes/Tecnologias'
+import Projetos from '../components/secoes/Projetos'
 import Analises from '../components/secoes/Analises'
 import Estudos from '../components/secoes/Estudos'
-import Projetos from '../components/secoes/Projetos'
-import QuemSou from '../components/secoes/QuemSou'
+import Contato from '../components/secoes/Contato'
 import { irParaSecao } from '../config/site'
 
-// página inicial com todas as seções
+// página inicial
 export default function Inicio() {
   const [params] = useSearchParams()
   const secao = params.get('secao')
@@ -29,14 +29,14 @@ export default function Inicio() {
   return (
     <>
       <Abertura />
-      <QuemSou />
+      <SobreMim />
       <AlemDaTecnologia />
-      <Caminho />
-      <Habilidades />
+      <Trajetoria />
+      <Tecnologias />
       <Projetos />
       <Analises />
       <Estudos />
-      <Epilogo />
+      <Contato />
     </>
   )
 }

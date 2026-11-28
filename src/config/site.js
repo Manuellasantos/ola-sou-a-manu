@@ -1,4 +1,4 @@
-// monta o caminho de um arquivo da pasta public
+// caminho dos arquivos da pasta public
 export const asset = (caminho) => `${import.meta.env.BASE_URL}${caminho.replace(/^\//, '')}`
 
 export const SECOES = [
@@ -12,7 +12,7 @@ export const SECOES = [
   { id: 'contato', rotulo: 'Contato' },
 ]
 
-// links e rolagem até as seções da página inicial
+// navegação entre as seções
 export const linkSecao = (id) => `#/?secao=${id}`
 
 export function irParaSecao(id, evento) {
@@ -21,7 +21,7 @@ export function irParaSecao(id, evento) {
   evento?.preventDefault()
   const reduzir = document.documentElement.dataset.motion !== 'normal'
   alvo.scrollIntoView({ behavior: reduzir ? 'auto' : 'smooth', block: 'start' })
-  // coloca o foco na seção
+  // foco na seção
   alvo.setAttribute('tabindex', '-1')
   alvo.focus({ preventScroll: true })
 }

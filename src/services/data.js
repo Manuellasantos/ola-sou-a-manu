@@ -13,7 +13,7 @@ export const projetosOrdenados = [...projetos].sort(
 
 const cache = new Map()
 
-// busca um arquivo json da pasta public/data
+// carrega os json da pasta public/data
 export function carregarDados(nome) {
   if (!cache.has(nome)) {
     const promessa = fetch(asset(`data/${nome}.json`)).then((r) => {

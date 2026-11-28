@@ -1,4 +1,4 @@
-// gráficos da seção Minhas análises
+// gráficos das análises
 import { useMemo, useState } from 'react'
 
 const MESES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez']
@@ -66,7 +66,7 @@ export function Heatmap({ contrib }) {
   )
 }
 
-// gráfico de linguagens feito com pontos
+// gráfico de linguagens
 export function Linguagens({ linguagens, visivel }) {
   const pontos = useMemo(() => {
     const lista = []
@@ -163,6 +163,3 @@ export function Semana({ dias }) {
     </ul>
   )
 }
-
-
-export { fmtData, fmtMes }

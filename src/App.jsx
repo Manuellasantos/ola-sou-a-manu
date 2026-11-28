@@ -5,7 +5,7 @@ import Rodape from './components/Rodape'
 import Brasao from './animations/Brasao'
 import Inicio from './pages/Inicio'
 
-// carrega a página do projeto só quando ela é aberta
+// página do projeto (só carrega quando abre)
 const PaginaProjeto = lazy(() => import('./pages/PaginaProjeto'))
 const NaoEncontrada = lazy(() => import('./pages/NaoEncontrada'))
 

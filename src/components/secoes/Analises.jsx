@@ -1,10 +1,11 @@
 import { useState } from 'react'
 import { useDados } from '../../hooks/useDados'
 import { useNaTela } from '../../hooks/useNaTela'
-import Capitulo from '../Capitulo'
-import { Acumulado, Heatmap, Linguagens, Semana, fmtMes } from '../Graficos'
+import TituloSecao from '../TituloSecao'
+import { Acumulado, Heatmap, Linguagens, Semana } from '../Graficos'
 import { Rasgo } from '../Colagem'
 
+// minhas análises
 export default function Analises() {
   const [ref, visivel] = useNaTela()
   const { dados, erro, carregando } = useDados('github', visivel)
@@ -14,9 +15,9 @@ export default function Analises() {
   return (
     <section id="analises" className="section tema-rosa analises-secao" aria-labelledby="lab-titulo">
       <div className={`wrap reveal ${visivel ? 'is-visible' : ''}`} ref={ref}>
-        <Capitulo numero="06" nota="atualiza sozinho toda segunda" id="lab-titulo">
+        <TituloSecao numero="06" nota="atualiza sozinho toda segunda" id="lab-titulo">
           Minhas <span className="destaque">análises</span>
-        </Capitulo>
+        </TituloSecao>
         <p className="secao-intro">Analisei a minha própria atividade no GitHub: em que dias eu programo, quais linguagens aparecem e como os repositórios foram surgindo.</p>
 
         {carregando && <p className="mao">carregando os dados…</p>}
@@ -107,25 +108,23 @@ export default function Analises() {
                       ))}
                     </tbody>
                   </table>
-                  {c && (
-                    <table>
-                      <caption>Contribuições por mês</caption>
-                      <thead>
-                        <tr>
-                          <th scope="col">Mês</th>
-                          <th scope="col">Contribuições</th>
+                  <table>
+                    <caption>Projetos por área</caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">Área</th>
+                        <th scope="col">Projetos</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {dados.categorias.map((a) => (
+                        <tr key={a.nome}>
+                          <td>{a.nome}</td>
+                          <td>{a.projetos}</td>
                         </tr>
-                      </thead>
-                      <tbody>
-                        {c.por_mes.map((m) => (
-                          <tr key={m.mes}>
-                            <td>{fmtMes(m.mes)}</td>
-                            <td>{m.total}</td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  )}
+                      ))}
+                    </tbody>
+                  </table>
                 </div>
               )}
 

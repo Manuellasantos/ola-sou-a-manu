@@ -1,303 +1,1612 @@
 [
   {
     "slug": "voebem",
-    "nome": "Voebem — Pontualidade de Voos ANAC",
-    "resumo": "Pipeline ETL com arquitetura medalhão e dashboard AI/BI no Databricks, analisando mais de 1 milhão de etapas de voo com dados públicos da ANAC (VRA).",
+    "nome": "VoeBem 2026 — Pontualidade de Voos ANAC",
+    "resumo": "Comecei explorando o Databricks por curiosidade e acabei construindo um pipeline completo com os microdados públicos da ANAC: mais de 1 milhão de etapas de voo organizadas em arquitetura medalhão, regras de qualidade e um dashboard que compara pontualidade, atrasos e cancelamentos.",
     "destaque": 1,
-    "categorias": ["Engenharia de Dados", "Análise de Dados", "Business Intelligence", "Infraestrutura e Cloud Computing"],
-    "tecnologias": ["Python", "SQL", "Apache Spark", "Databricks", "Unity Catalog", "AI/BI Dashboard", "Git"],
-    "tipo": ["pessoal"],
+    "categorias": [
+      "Engenharia de Dados",
+      "Análise de Dados",
+      "Business Intelligence",
+      "Engenharia de Prompts"
+    ],
+    "tecnologias": [
+      "Databricks",
+      "Python",
+      "SQL",
+      "PySpark",
+      "Apache Spark",
+      "Spark SQL",
+      "Unity Catalog",
+      "Databricks AI/BI",
+      "Databricks Assistant",
+      "Databricks Genie",
+      "Git",
+      "Databricks Notebooks",
+      "GitHub",
+      "ETL"
+    ],
+    "tipo": [
+      "pessoal"
+    ],
     "equipe": false,
-    "status": null,
+    "status": "Pipeline e dashboard prontos",
     "conquistas": [],
     "links": {
-      "github": "https://github.com/Manuellasantos/voebem-analytics",
-      "deploy": null,
-      "figma": null
+      "github": "https://github.com/Manuellasantos/voebem-analytics"
     },
     "imagens": [
-      { "src": "img/projetos/voebem-1.webp", "alt": "Dashboard Voebem com KPIs de pontualidade e ranking de aeroportos com maior percentual de atraso", "real": true },
-      { "src": "img/projetos/voebem-2.webp", "alt": "Gráfico de atraso médio por hora prevista de partida, mostrando o efeito cascata ao longo do dia", "real": true },
-      { "src": "img/projetos/voebem-3.webp", "alt": "Gráfico de minutos recuperados em voo por companhia e tabela de pontualidade x cancelamento", "real": true }
+      {
+        "src": "img/projetos/voebem-1.webp",
+        "alt": "Dashboard Voebem com KPIs de pontualidade e ranking de aeroportos com maior percentual de atraso"
+      },
+      {
+        "src": "img/projetos/voebem-2.webp",
+        "alt": "Gráfico de atraso médio por hora prevista de partida, mostrando o efeito cascata ao longo do dia"
+      },
+      {
+        "src": "img/projetos/voebem-3.webp",
+        "alt": "Gráfico de minutos recuperados em voo por companhia e tabela de pontualidade x cancelamento"
+      }
     ],
     "detalhes": {
-      "contexto": "Análise da pontualidade de voos regulares no Brasil a partir dos microdados VRA publicados pela ANAC, em que cada linha é uma etapa de voo com partida e chegada previstas e realizadas.",
-      "problema": "Os microdados chegam brutos: valores 'null' como texto, linhas repetidas, atrasos implausíveis e códigos que só fazem sentido com os cadastros de referência.",
-      "objetivo": "Construir um pipeline confiável e um dashboard que respondam perguntas de negócio sobre atrasos, cancelamentos e recuperação de tempo em voo.",
-      "fontes": ["ANAC — VRA (microdados de voos regulares)", "ANAC — cadastro de aeródromos", "ANAC — cadastro de empresas aéreas", "ANAC — códigos de operação (DI e tipo de linha)"],
-      "metodologia": "Arquitetura medalhão no Unity Catalog (catálogo voebem): ingestão bruta na Bronze, espelho tipado na Silver e modelagem dimensional na Gold (dimensão de aeroportos, fato de voos e OBT de consumo). Uma etapa de qualidade marca, audita e coloca em quarentena linhas problemáticas.",
-      "tratamento": ["String 'null' convertida para NULL e timestamps tipados", "Atrasos calculados em minutos (partida, chegada e minutos recuperados)", "Atrasos abaixo de -120 min ou acima de 1440 min viram NULL, sem descartar a linha", "Deduplicação: em empate, mantém a primeira linha ingerida", "Escopo: tipos N/C = doméstico, I/G = internacional"],
-      "arquitetura": "medalhao",
-      "funcionalidades": ["KPIs de voos no período, % de partida pontual, % de cancelados e atraso médio", "Ranking de aeroportos com maior % de atraso (≥ 5.000 voos)", "Atraso médio por hora prevista de partida (efeito cascata)", "Piores rotas domésticas (≥ 2.000 voos) e rotas sem recuperação de atraso", "Minutos recuperados em voo e pontualidade x cancelamento por companhia (≥ 10.000 voos)"],
-      "calculos": ["Voo pontual = atraso de partida ≤ 15 minutos", "Cortes de volume nos rankings para evitar distorção de amostras pequenas", "Minutos recuperados = atraso de partida − atraso de chegada"],
-      "contribuicao": "Projeto individual: pipeline, regras de negócio e dashboard. Usei Databricks Assistant e Genie com prompts estruturados para gerar e revisar SQL/PySpark e montar o dashboard.",
-      "resultados": "Dashboard versionado como arquivo .lvdash.json, com as perguntas de negócio documentadas no repositório. Os números do dashboard estão nas capturas reais acima.",
-      "limitacoes": ["O dashboard só é renderizado dentro do Databricks; não há deploy público", "Os resultados dependem do período de dados ingerido no workspace"],
-      "aprendizados": ["Modelagem em camadas e governança com Unity Catalog", "Regras de qualidade que preservam linhas sem distorcer métricas", "Uso de IA com prompts estruturados como apoio, não como substituto da validação"]
-    }
+      "contexto": "O VoeBem é um projeto pessoal que nasceu da minha vontade de entender o Databricks na prática. Comecei testando os recursos da plataforma e, aos poucos, isso virou uma solução de ponta a ponta com dados públicos da aviação civil brasileira: ingestão, tratamento, modelagem, qualidade e um dashboard no Databricks AI/BI.",
+      "problema": "Os microdados VRA da ANAC são completos, mas chegam crus. Cada linha é uma etapa de voo com companhia, código ICAO, origem, destino, horários previstos e realizados, situação, tipo de operação e tipo de linha. Para responder perguntas simples, como quais aeroportos mais atrasam, era preciso tipar os campos, tratar nulos escritos como texto, remover repetições e cruzar tudo com os cadastros de aeródromos, empresas aéreas e códigos de operação.",
+      "objetivo": "Transformar mais de 1 milhão de registros em uma base confiável e responder sete perguntas de negócio sobre pontualidade, atrasos, cancelamentos e recuperação de atraso.",
+      "contribuicao": "Projeto individual. Fiz todas as etapas, da engenharia de dados ao dashboard, usando a IA do Databricks como apoio.",
+      "atuacao": [
+        {
+          "titulo": "Engenharia de dados",
+          "texto": "Escrevi os notebooks em Python, SQL e PySpark que fazem a ingestão dos microdados e das bases de referência, a tipagem, o tratamento de nulos, a deduplicação e o enriquecimento (município, UF, país derivado do prefixo ICAO e dados cadastrais das companhias). Também montei o fluxo de qualidade com marcação, auditoria e quarentena de registros."
+        },
+        {
+          "titulo": "Modelagem e governança",
+          "texto": "Organizei o catálogo voebem no Unity Catalog com as camadas Bronze, Silver e Gold e modelei a dimensão de aeroportos, a tabela fato de voos e uma One Big Table para o consumo do dashboard. As regras de negócio e a padronização das métricas também foram definidas por mim."
+        },
+        {
+          "titulo": "Análise e BI",
+          "texto": "Formulei as perguntas de negócio, escrevi as consultas SQL analíticas e defini cortes mínimos de volume para não comparar grupos pequenos com grandes. O dashboard foi feito no Databricks AI/BI, com KPIs, rankings, comparações e análise ao longo do dia, e está versionado no repositório como .lvdash.json."
+        },
+        {
+          "titulo": "Engenharia de prompts",
+          "texto": "Usei o Databricks Assistant e o Genie para gerar e revisar SQL, apoiar o PySpark, explorar transformações e, principalmente, construir e refinar o dashboard. Meus prompts traziam o contexto dos dados, a estrutura das tabelas, o objetivo, as perguntas e regras de negócio, os critérios de qualidade, as restrições e o resultado esperado. As decisões analíticas e as regras continuaram comigo."
+        }
+      ],
+      "metodologia": "O pipeline segue a arquitetura medalhão, que separa o dado bruto, o tratado e o que está pronto para consumo. Clique em cada camada para ver o que acontece nela.",
+      "secoes": [
+        {
+          "titulo": "Qualidade de dados",
+          "texto": [
+            "Além das camadas, criei um fluxo separado de qualidade em três notebooks: 01_vra_marcado marca os registros com problema, 02_vra_auditado faz a auditoria e 03_vra_quarentena separa o que não deve seguir adiante."
+          ]
+        },
+        {
+          "titulo": "Modelagem e governança",
+          "cartoes": [
+            {
+              "titulo": "Dimensão de aeroportos",
+              "texto": "Atributos descritivos e geográficos de cada aeroporto."
+            },
+            {
+              "titulo": "Fato de voos",
+              "texto": "Registros operacionais e métricas de cada etapa de voo."
+            },
+            {
+              "titulo": "One Big Table",
+              "texto": "voebem.gold.obt_voos: tabela desnormalizada que evita várias junções na hora de montar o dashboard."
+            }
+          ],
+          "texto": [
+            "Os ativos ficam organizados no catálogo voebem, no Unity Catalog."
+          ]
+        },
+        {
+          "titulo": "Regras de negócio",
+          "itens": [
+            "Partida pontual: atraso de até 15 minutos.",
+            "Atrasos menores que −120 min ou maiores que 1.440 min viram NULL. A linha continua na base, mas não distorce as médias.",
+            "Deduplicação: em empate, fica o primeiro registro ingerido.",
+            "Escopo: N/C é doméstico e I/G é internacional.",
+            "Cortes de volume: aeroportos com pelo menos 5.000 etapas, rotas com 2.000 e companhias com 10.000."
+          ]
+        },
+        {
+          "titulo": "Métricas",
+          "formulas": [
+            "atraso de partida = partida realizada − partida prevista",
+            "atraso de chegada = chegada realizada − chegada prevista",
+            "minutos recuperados = atraso de partida − atraso de chegada",
+            "pontualidade = % de partidas elegíveis com atraso ≤ 15 min",
+            "taxa de cancelamento = % de etapas canceladas",
+            "atraso médio = média dos atrasos válidos"
+          ],
+          "nota": "Minutos recuperados positivos indicam que o atraso diminuiu entre a partida e a chegada; negativos, que aumentou. Essa diferença não depende só da companhia aérea, então não uso como medida de eficiência."
+        },
+        {
+          "titulo": "Perguntas de negócio",
+          "cartoes": [
+            {
+              "titulo": "P1",
+              "texto": "Quais aeroportos têm maior percentual de atraso na partida?"
+            },
+            {
+              "titulo": "P1b",
+              "texto": "Quais rotas domésticas têm os maiores atrasos médios?"
+            },
+            {
+              "titulo": "P2",
+              "texto": "Como os atrasos se comportam ao longo do dia?"
+            },
+            {
+              "titulo": "P3",
+              "texto": "Como as companhias se comparam em pontualidade e cancelamentos?"
+            },
+            {
+              "titulo": "P4",
+              "texto": "Voos domésticos e internacionais atrasam de forma diferente?"
+            },
+            {
+              "titulo": "P5",
+              "texto": "Quais companhias têm maior recuperação média de atraso?"
+            },
+            {
+              "titulo": "P5b",
+              "texto": "Quais rotas têm a pior recuperação média de atraso?"
+            }
+          ]
+        },
+        {
+          "titulo": "Dashboard",
+          "texto": [
+            "Quatro KPIs (total de etapas, % de partidas pontuais, % de cancelamentos e atraso médio de partida), seis gráficos (aeroportos com mais atraso, doméstico x internacional, atraso por hora prevista de partida, piores rotas domésticas, rotas com pior recuperação e minutos recuperados por companhia) e uma tabela que compara as companhias.",
+            "O gráfico por hora ajuda a investigar um possível efeito cascata ao longo do dia, mas não comprova que o atraso de um voo causou o de outro."
+          ]
+        }
+      ],
+      "entregas": [
+        "Mais de 1 milhão de etapas de voo processadas",
+        "Três camadas de dados no catálogo voebem",
+        "Fluxo de qualidade com auditoria e quarentena",
+        "Dimensão de aeroportos, fato de voos e One Big Table",
+        "Sete perguntas de negócio",
+        "Dashboard com 4 KPIs, 6 gráficos e 1 tabela comparativa",
+        "Notebooks e dashboard versionados no GitHub"
+      ],
+      "fontes": [
+        "ANAC — microdados VRA (voos regulares)",
+        "ANAC — cadastro de aeródromos",
+        "ANAC — cadastro de empresas aéreas",
+        "ANAC — códigos de operação e tipo de linha"
+      ],
+      "stack": [
+        {
+          "grupo": "Plataforma",
+          "itens": [
+            "Databricks",
+            "Databricks Notebooks",
+            "Unity Catalog",
+            "Databricks AI/BI"
+          ]
+        },
+        {
+          "grupo": "Linguagens e processamento",
+          "itens": [
+            "Python",
+            "SQL",
+            "Spark SQL",
+            "PySpark",
+            "Apache Spark"
+          ]
+        },
+        {
+          "grupo": "IA de apoio",
+          "itens": [
+            "Databricks Assistant",
+            "Databricks Genie"
+          ]
+        },
+        {
+          "grupo": "Versionamento",
+          "itens": [
+            "Git",
+            "GitHub"
+          ]
+        },
+        {
+          "grupo": "Conceitos",
+          "itens": [
+            "Arquitetura medalhão",
+            "ETL/ELT",
+            "Processamento distribuído",
+            "Data quality",
+            "Modelagem dimensional",
+            "One Big Table",
+            "SQL analítico",
+            "Engenharia de prompts"
+          ]
+        }
+      ],
+      "limitacoes": [
+        "O dashboard só abre dentro do Databricks, então não tem demonstração pública.",
+        "Os números dependem do período de dados carregado no workspace."
+      ],
+      "aprendizados": [
+        "Na prática, como separar dado bruto, tratado e pronto para consumo facilita voltar atrás e corrigir uma regra.",
+        "Como montar prompts com contexto, regras e resultado esperado para usar a IA da plataforma como apoio, e não como autora."
+      ],
+      "etapas": [
+        {
+          "id": "bronze",
+          "nome": "Bronze",
+          "simbolo": "▤",
+          "resumo": "Ingestão",
+          "texto": "Os microdados VRA e os cadastros de aeródromos, companhias aéreas e códigos de operação entram como vieram, sem correção. Notebooks bronze_vra e bronze_referencias."
+        },
+        {
+          "id": "silver",
+          "nome": "Silver",
+          "simbolo": "▥",
+          "resumo": "Transformação",
+          "texto": "Tipagem e preparação: o 'null' escrito como texto vira NULL, os horários viram timestamps e são calculados os atrasos de partida e de chegada e os minutos recuperados. Notebook silver_espelho."
+        },
+        {
+          "id": "gold",
+          "nome": "Gold",
+          "simbolo": "▦",
+          "resumo": "Modelagem",
+          "texto": "Regras de negócio, enriquecimento e deduplicação, dimensão de aeroportos, fato de voos e a One Big Table voebem.gold.obt_voos, que alimenta o dashboard."
+        }
+      ]
+    },
+    "subtitulo": "Análise de pontualidade de voos com Databricks",
+    "ano": 2026,
+    "categoriaRotulo": "Engenharia de Dados · Analytics · BI",
+    "destaqueNumero": {
+      "valor": "+1 milhão",
+      "rotulo": "de etapas de voo processadas"
+    },
+    "tecnologiasCard": [
+      "Databricks",
+      "SQL",
+      "Python",
+      "PySpark",
+      "Unity Catalog",
+      "Databricks AI/BI"
+    ]
   },
   {
     "slug": "spotify-etl",
-    "nome": "Spotify ETL Dashboard",
-    "resumo": "Dashboard em Python que prepara dados de músicas populares do Spotify com um processo ETL e apresenta tudo em gráficos e tabelas interativas.",
+    "nome": "Spotify ETL & Analytics Dashboard",
+    "resumo": "Projeto individual que fiz no curso da TOTVS: um pipeline ETL em Python e Pandas que limpa uma base de músicas populares do Spotify e um dashboard em Streamlit com seis abas, filtros, busca e exportação para explorar popularidade, gêneros, artistas e características sonoras.",
     "destaque": 2,
-    "categorias": ["Análise de Dados", "Engenharia de Dados", "Business Intelligence"],
-    "tecnologias": ["Python", "Pandas", "NumPy", "Plotly", "Streamlit"],
-    "tipo": ["pessoal"],
+    "categorias": [
+      "Análise de Dados",
+      "Engenharia de Dados",
+      "Business Intelligence"
+    ],
+    "tecnologias": [
+      "Python",
+      "Pandas",
+      "NumPy",
+      "Plotly",
+      "Streamlit",
+      "CSS",
+      "Git",
+      "Streamlit Community Cloud",
+      "ETL",
+      "CSV",
+      "GitHub"
+    ],
+    "tipo": [
+      "pessoal"
+    ],
     "equipe": false,
-    "status": null,
+    "status": "Concluído e publicado",
     "origem": "Curso TOTVS — Fundamentos de Engenharia de Dados e Machine Learning",
     "conquistas": [],
     "links": {
       "github": "https://github.com/Manuellasantos/spotify-etl-dashboard",
-      "deploy": "https://spotify-etl-dashboard-ia7bjm5qdexmrvp9zbpkso.streamlit.app/",
-      "figma": null
+      "deploy": "https://spotify-etl-dashboard-ia7bjm5qdexmrvp9zbpkso.streamlit.app/"
     },
-    "imagens": [],
+    "imagens": [
+      {
+        "src": "img/projetos/spotify-1.webp",
+        "alt": "Aba Panorama do dashboard do Spotify, com indicadores, gêneros com mais músicas e distribuição da popularidade"
+      }
+    ],
     "detalhes": {
-      "contexto": "Projeto desenvolvido durante o curso TOTVS — Fundamentos de Engenharia de Dados e Machine Learning.",
-      "problema": "O CSV original tem colunas com nomes pouco práticos, faixas duplicadas, registros incompletos e duração em milissegundos.",
-      "objetivo": "Limpar, transformar e explorar os dados de músicas populares em um dashboard interativo.",
-      "fontes": ["Arquivo high_popularity_spotify_data.csv (base pública de músicas populares do Spotify)"],
-      "metodologia": "Processo ETL em Pandas seguido de exploração visual em seis abas do Streamlit, com filtros de popularidade mínima, ano de lançamento e gênero na barra lateral.",
-      "tratamento": ["Extração: leitura do CSV com Pandas", "Transformação: renomeação de colunas, remoção de duplicatas, um registro por faixa, remoção de registros sem informações necessárias, extração do ano e conversão de ms para minutos", "Carregamento: salvamento em spotify_tratado.csv"],
-      "arquitetura": "etl",
-      "funcionalidades": ["Panorama: músicas, artistas, popularidade e duração média", "Gêneros: popularidade e características sonoras", "Artistas: quantidade de músicas x popularidade média", "Evolução: lançamentos por ano e mudanças nas características", "Perfil sonoro: correlação e comparação de variáveis", "Dados: busca por música ou artista e exportação em CSV"],
-      "calculos": ["Médias de popularidade e duração", "Matriz de correlação entre características musicais"],
-      "contribuicao": "Projeto individual.",
-      "resultados": null,
-      "limitacoes": ["A base contém apenas músicas de alta popularidade, então não representa o catálogo inteiro"],
-      "aprendizados": ["Estruturar um ETL simples e reprodutível", "Construir um dashboard com filtros e exportação"]
-    }
+      "contexto": "Fiz esse projeto durante o curso TOTVS — Fundamentos de Engenharia de Dados e Machine Learning. Eu queria praticar o caminho inteiro de um dado: sair de um CSV cru e chegar a um dashboard que qualquer pessoa consiga explorar.",
+      "problema": "A base original (high_popularity_spotify_data.csv) tinha nomes de colunas pouco práticos, faixas repetidas, registros incompletos e duração em milissegundos. Antes de analisar qualquer coisa, era preciso arrumar os dados.",
+      "objetivo": "Aplicar o que aprendi sobre extração, transformação, carregamento, análise e visualização em um fluxo completo, dos dados brutos até um dashboard interativo publicado.",
+      "contribuicao": "Projeto individual: fiz o ETL, a análise exploratória e o dashboard.",
+      "atuacao": [
+        {
+          "titulo": "Tratamento dos dados",
+          "texto": "Escrevi o pipeline ETL com Python e Pandas: padronizei as colunas, removi duplicidades, tratei informações ausentes, mantive um único registro por faixa, extraí o ano de lançamento e converti a duração para minutos. O resultado é o spotify_tratado.csv, a base usada em todas as análises."
+        },
+        {
+          "titulo": "Análise exploratória",
+          "texto": "Analisei a distribuição das músicas, a popularidade média por gênero e por artista, a evolução dos lançamentos ao longo dos anos e as características sonoras, usando estatística descritiva e análise de correlação."
+        },
+        {
+          "titulo": "Dashboard",
+          "texto": "Construí o dashboard em Streamlit com gráficos interativos em Plotly, indicadores, filtros dinâmicos, tabela com busca e exportação em CSV. Personalizei o visual com CSS e publiquei no Streamlit Community Cloud."
+        }
+      ],
+      "metodologia": "O fluxo completo é: CSV original → extração → transformação → CSV tratado → análise exploratória → visualizações → dashboard. As três primeiras etapas formam o ETL; clique em cada uma.",
+      "secoes": [
+        {
+          "titulo": "As seis abas do dashboard",
+          "cartoes": [
+            {
+              "titulo": "Panorama",
+              "texto": "Quantidade de músicas e artistas, popularidade e duração médias, distribuição por gênero e popularidade."
+            },
+            {
+              "titulo": "Gêneros",
+              "texto": "Popularidade média e características sonoras de cada gênero."
+            },
+            {
+              "titulo": "Artistas",
+              "texto": "Relação entre quantidade de músicas e popularidade média."
+            },
+            {
+              "titulo": "Evolução",
+              "texto": "Lançamentos por ano, duração média e mudanças nas características sonoras."
+            },
+            {
+              "titulo": "Perfil sonoro",
+              "texto": "Matriz de correlação e comparação interativa entre atributos musicais."
+            },
+            {
+              "titulo": "Dados",
+              "texto": "Tabela com busca por música ou artista e exportação do filtro em CSV."
+            }
+          ],
+          "texto": [
+            "Na barra lateral, dá para filtrar por popularidade mínima, ano de lançamento e gênero."
+          ]
+        }
+      ],
+      "entregas": [
+        "Pipeline ETL em Python e Pandas",
+        "Base tratada (spotify_tratado.csv)",
+        "Seis módulos analíticos e três filtros interativos",
+        "Análise de correlação entre atributos musicais",
+        "Busca e exportação em CSV",
+        "Dashboard publicado no Streamlit Community Cloud"
+      ],
+      "fontes": [
+        "high_popularity_spotify_data.csv (base pública de músicas populares do Spotify)"
+      ],
+      "stack": [
+        {
+          "grupo": "Dados",
+          "itens": [
+            "Python",
+            "Pandas",
+            "NumPy",
+            "CSV"
+          ]
+        },
+        {
+          "grupo": "Visualização",
+          "itens": [
+            "Plotly",
+            "Streamlit",
+            "CSS"
+          ]
+        },
+        {
+          "grupo": "Publicação e versionamento",
+          "itens": [
+            "Streamlit Community Cloud",
+            "Git",
+            "GitHub"
+          ]
+        },
+        {
+          "grupo": "Conceitos",
+          "itens": [
+            "ETL",
+            "Análise exploratória",
+            "Estatística descritiva",
+            "Correlação"
+          ]
+        }
+      ],
+      "limitacoes": [
+        "A base reúne apenas músicas de alta popularidade, então não representa o catálogo inteiro do Spotify.",
+        "Os dados vêm de um arquivo CSV: o projeto não usa a API do Spotify, não tem banco de dados nem atualização automática."
+      ],
+      "aprendizados": [
+        "Montar um ETL simples e reproduzível antes de pensar em qualquer gráfico."
+      ],
+      "etapas": [
+        {
+          "nome": "Extração",
+          "simbolo": "⇣",
+          "resumo": "Leitura do CSV",
+          "texto": "O arquivo high_popularity_spotify_data.csv é lido com Pandas."
+        },
+        {
+          "nome": "Transformação",
+          "simbolo": "⟲",
+          "resumo": "Limpeza",
+          "texto": "Colunas renomeadas, duplicatas removidas, um registro por faixa, ano extraído e duração convertida de ms para minutos."
+        },
+        {
+          "nome": "Carregamento",
+          "simbolo": "⇡",
+          "resumo": "Arquivo tratado",
+          "texto": "O resultado vira o spotify_tratado.csv, base da análise exploratória, das visualizações e do dashboard."
+        }
+      ]
+    },
+    "categoriaRotulo": "Análise de Dados · Engenharia de Dados · Data Viz",
+    "tecnologiasCard": [
+      "Python",
+      "Pandas",
+      "NumPy",
+      "Plotly",
+      "Streamlit",
+      "ETL"
+    ]
   },
   {
     "slug": "lavanderia",
-    "nome": "Lavanderia — Análise e Previsão de Demanda",
-    "resumo": "Aplicação web acadêmica que analisa dados históricos de demanda de uma iniciativa comunitária de lavanderia e gera previsões com métodos estatísticos.",
+    "nome": "Projeto Lavanderia — Análise e Previsão de Demanda",
+    "resumo": "Sistema que desenvolvemos para uma lavanderia comunitária transformar planilhas operacionais em previsões de demanda e indicadores de capacidade. Atuei como analista de dados, desenvolvedora back-end e UI designer, cuidando do tratamento dos dados, dos métodos de previsão, do backtesting com MAE e WAPE e dos cálculos de capacidade.",
     "destaque": 3,
-    "categorias": ["Ciência de Dados", "Análise de Dados", "Machine Learning", "Desenvolvimento Full Stack", "Banco de Dados"],
-    "tecnologias": ["Python", "Flask", "Pandas", "NumPy", "scikit-learn", "Supabase", "PostgreSQL", "JavaScript", "Chart.js", "Tailwind CSS", "Pytest"],
-    "tipo": ["academico"],
+    "categorias": [
+      "Ciência de Dados",
+      "Análise de Dados",
+      "Estatística Aplicada",
+      "Desenvolvimento Backend",
+      "UI/UX Design"
+    ],
+    "tecnologias": [
+      "Python",
+      "Flask",
+      "Jinja2",
+      "Pandas",
+      "NumPy",
+      "SciPy",
+      "Statsmodels",
+      "scikit-learn",
+      "Supabase",
+      "PostgreSQL",
+      "SQL",
+      "JavaScript",
+      "Chart.js",
+      "Tailwind CSS",
+      "HTML",
+      "CSS",
+      "Figma",
+      "Pytest",
+      "Render",
+      "Git",
+      "JSON",
+      "Lucide",
+      "Unittest",
+      "GitHub",
+      "CSV",
+      "XLSX"
+    ],
+    "tipo": [
+      "academico"
+    ],
     "equipe": true,
-    "status": "Em desenvolvimento",
+    "status": "MVP publicado, em aprimoramento",
     "conquistas": [],
     "links": {
       "github": "https://github.com/Cosmic-Bubble/projetolavanderia",
-      "deploy": null,
-      "figma": "https://www.figma.com/design/0cPfF5D0pHMTzKGJX43wMW/Previs%C3%A3o-de-Demanda?node-id=0-1&t=EXtclxMflOIHIBuU-1"
+      "deploy": "https://projetolavanderia.onrender.com/login",
+      "figma": "https://www.figma.com/design/0cPfF5D0pHMTzKGJX43wMW/Previs%C3%A3o-de-Demanda?node-id=0-1&t=EXtclxMflOIHIBuU-1",
+      "extras": [
+        {
+          "rotulo": "Iniciativa beneficiada",
+          "url": "https://www.facebook.com/projetolavanderia/"
+        }
+      ]
     },
-    "imagens": [],
+    "imagens": [
+      {
+        "src": "img/projetos/lavanderia-3.webp",
+        "alt": "Tela de login do sistema de previsão de demanda do Projeto Lavanderia"
+      },
+      {
+        "src": "img/projetos/lavanderia-1.webp",
+        "alt": "Módulo Social do sistema da Lavanderia, com indicadores do mês e comparação entre previsto e realizado"
+      },
+      {
+        "src": "img/projetos/lavanderia-2.webp",
+        "alt": "Tela de importação de planilhas de atendimento, com histórico dos arquivos processados"
+      }
+    ],
     "detalhes": {
-      "contexto": "Projeto acadêmico da disciplina de Empreendedorismo, aplicando matemática, estatística e programação a uma iniciativa comunitária de lavanderia.",
-      "problema": "Sem previsão de demanda, fica difícil planejar capacidade, insumos e atendimentos.",
-      "objetivo": "Analisar dados históricos, identificar sazonalidade e tendências e gerar previsões que apoiem decisões estratégicas.",
-      "fontes": ["Planilhas de atendimento importadas (.csv/.xlsx) e armazenadas no Supabase"],
-      "metodologia": "O Python/Pandas faz os cálculos pesados (médias, somas, agrupamentos) e devolve JSON; o JavaScript só desenha os gráficos. As previsões usam regressão linear (scikit-learn) e média móvel simples, escolhidas por indicador.",
-      "tratamento": ["Importação e validação de planilhas", "Agregação mensal dos indicadores"],
-      "arquitetura": "fullstack",
-      "funcionalidades": ["Importação de dados", "Dashboard de indicadores", "Previsões por indicador", "Comparação entre previsto e realizado", "Alertas e controle de capacidade", "Módulos social e comercial"],
-      "calculos": ["Regressão linear sobre a série histórica mensal", "Média móvel simples (janela de 3 períodos)", "Comparação previsto x realizado"],
-      "contribuicao": "Projeto em equipe. A divisão individual das tarefas não está detalhada na documentação do repositório.",
-      "resultados": null,
-      "limitacoes": ["Projeto em andamento (MVP previsto para 16/11/2026)", "Sem deploy público até o momento"],
-      "aprendizados": ["Separar processamento (backend) de renderização (frontend)", "Escolher métodos simples e explicáveis para séries curtas"]
-    }
+      "contexto": "Projeto da disciplina de Empreendedorismo da Fatec Sebrae, feito em equipe para uma iniciativa comunitária de lavanderia que existe de verdade. A ideia foi pegar os registros do dia a dia e transformar em informação útil para planejar a operação, com planilhas, indicadores, modelos estatísticos e dashboards.",
+      "problema": "Os registros chegavam em planilhas com formatos diferentes, campos faltando e meses sem informação. Sem tratar isso, não dava para entender o histórico da demanda, estimar os próximos meses nem saber se as máquinas dariam conta.",
+      "objetivo": "Entender o comportamento histórico da demanda, prever volumes futuros com métodos estatísticos simples e comparar essa demanda com a capacidade real das máquinas.",
+      "contribuicao": "Analista de dados, desenvolvedora back-end e UI designer em um projeto em equipe.",
+      "minhaStack": [
+        "Python",
+        "Pandas",
+        "Flask",
+        "Supabase",
+        "PostgreSQL",
+        "Figma"
+      ],
+      "atuacao": [
+        {
+          "titulo": "Análise de dados e estatística",
+          "texto": "Foi a minha principal frente. Tratei e padronizei as planilhas importadas, organizei o histórico, cuidei de valores ausentes e inconsistências e agreguei os dados com Python. Desenvolvi e revisei os cálculos estatísticos, os métodos de previsão e o backtesting, avaliei os modelos por métricas de erro, revisei os indicadores de capacidade e os dados que alimentam os gráficos, e escrevi testes automatizados."
+        },
+        {
+          "titulo": "Back-end",
+          "texto": "Trabalhei com Python e Flask nas rotas, nos endpoints e nos serviços de processamento de dados, revisei a lógica de negócio e a integração com Supabase/PostgreSQL. Os cálculos saem em JSON para os gráficos do front-end. Também tratei os cenários com dados insuficientes, corrigi bugs e versionei as alterações."
+        },
+        {
+          "titulo": "UI design",
+          "texto": "Prototipei as interfaces no Figma e organizei os dashboards: disposição dos indicadores, estrutura dos módulos e inclusão de legendas e valores numéricos nos gráficos."
+        }
+      ],
+      "metodologia": "Os dados passam por uma sequência de etapas antes de virar previsão. Uma preocupação guiou tudo: um registro ausente não pode ser lido como demanda igual a zero.",
+      "etapas": [
+        {
+          "nome": "Importação",
+          "resumo": "CSV e XLSX",
+          "texto": "As planilhas de atendimento entram em CSV ou XLSX."
+        },
+        {
+          "nome": "Padronização",
+          "resumo": "Campos e estrutura",
+          "texto": "Os campos são identificados e padronizados, seja qual for o formato do arquivo."
+        },
+        {
+          "nome": "Tratamento",
+          "resumo": "Inconsistências",
+          "texto": "Inconsistências e valores ausentes são tratados. Mês sem registro fica como lacuna, não como zero."
+        },
+        {
+          "nome": "Histórico",
+          "resumo": "Organização",
+          "texto": "Os registros são organizados por período e armazenados no Supabase/PostgreSQL."
+        },
+        {
+          "nome": "Estatística",
+          "resumo": "Previsões",
+          "texto": "Os métodos de previsão rodam sobre o histórico e são avaliados com backtesting."
+        },
+        {
+          "nome": "Visualização",
+          "resumo": "Dashboard",
+          "texto": "Previsões e indicadores saem em JSON e viram os gráficos do dashboard."
+        }
+      ],
+      "secoes": [
+        {
+          "titulo": "Métodos de previsão",
+          "cartoes": [
+            {
+              "titulo": "Média móvel simples (SMA)",
+              "texto": "Usa a média das observações mais recentes para estimar o próximo período e suavizar oscilações."
+            },
+            {
+              "titulo": "Regressão linear",
+              "texto": "Usa o histórico para captar tendência de crescimento ou de queda. Previsões negativas são limitadas a zero."
+            },
+            {
+              "titulo": "Naive",
+              "texto": "Repete o último valor observado. Serve de base de comparação e é usado quando há menos de três observações."
+            }
+          ],
+          "texto": [
+            "Consideramos cenários de demanda constante, de crescimento, de queda, com histórico incompleto e com previsões negativas."
+          ]
+        },
+        {
+          "titulo": "Como avaliamos os modelos",
+          "texto": [
+            "O backtesting usa janela expansiva e previsão de um período à frente: o modelo só enxerga o que veio antes do mês que está prevendo, e o resultado é comparado com o valor observado. Antes, o processo identifica lacunas no histórico e períodos sem informação suficiente."
+          ],
+          "formulas": [
+            "MAE = soma dos erros absolutos ÷ número de observações",
+            "WAPE = (soma dos erros absolutos ÷ soma dos valores observados) × 100"
+          ],
+          "nota": "O MAE fica na mesma unidade da demanda (kg), o que facilita a leitura. O WAPE mostra o erro em proporção e só é calculado quando o denominador é diferente de zero."
+        },
+        {
+          "titulo": "Capacidade operacional",
+          "texto": [
+            "Contribuí com a revisão e a melhoria dos cálculos de capacidade das máquinas, uma aplicação bem direta de matemática na rotina da operação. As variáveis são capacidade nominal, tempo médio do ciclo, horas por dia, dias de operação por semana, eficiência e status de cada máquina."
+          ],
+          "formulas": [
+            "ciclos por dia = (horas disponíveis × 60) ÷ tempo médio do ciclo",
+            "capacidade diária = ciclos por dia × capacidade nominal × eficiência",
+            "capacidade mensal = capacidade diária × dias de operação por semana × 4,33",
+            "capacidade total = soma da capacidade mensal das lavadoras operacionais",
+            "taxa de utilização = (demanda prevista ÷ capacidade disponível) × 100"
+          ],
+          "nota": "4,33 é a média aproximada de semanas em um mês. Nas melhorias, tiramos capacidades fictícias, passamos a usar os dados cadastrados, tratamos dados insuficientes e revisamos os alertas."
+        },
+        {
+          "titulo": "Módulo comercial e consumo",
+          "texto": [
+            "No módulo comercial, as projeções partem das franquias contratadas, ou seja, são diferentes das previsões estatísticas baseadas no histórico. Revisei a relação entre contratos e demanda, o tratamento de históricos indisponíveis, os indicadores e as legendas dos gráficos.",
+            "O sistema também estima o consumo de água, energia e sabão a partir do volume de demanda, usando coeficientes de referência. São estimativas, não medições."
+          ]
+        }
+      ],
+      "funcionalidadesNota": "Entregas da equipe.",
+      "funcionalidades": [
+        "Importação de planilhas CSV e XLSX",
+        "Dashboard com demanda histórica e previsão",
+        "Indicadores operacionais e taxa de utilização",
+        "Capacidade das máquinas",
+        "Operação social e comercial",
+        "Estimativas de consumo de água, energia e sabão"
+      ],
+      "resultados": "O MVP está publicado e segue em aprimoramento. Em uma das etapas de revisão, 21 testes automatizados passaram, cobrindo históricos insuficientes, meses ausentes, lacunas de treino e a comparação entre modelos. Esses testes usam cenários simulados e não medem a precisão dos modelos com dados reais.",
+      "fontes": [
+        "Planilhas de atendimento da iniciativa (CSV e XLSX), que não são públicas"
+      ],
+      "stack": [
+        {
+          "grupo": "Dados e estatística",
+          "itens": [
+            "Python",
+            "Pandas",
+            "NumPy",
+            "SciPy",
+            "Statsmodels",
+            "scikit-learn"
+          ]
+        },
+        {
+          "grupo": "Back-end",
+          "itens": [
+            "Flask",
+            "Jinja2",
+            "JSON"
+          ]
+        },
+        {
+          "grupo": "Banco e armazenamento",
+          "itens": [
+            "Supabase",
+            "PostgreSQL",
+            "Supabase Storage",
+            "SQL"
+          ]
+        },
+        {
+          "grupo": "Front-end",
+          "itens": [
+            "HTML5",
+            "CSS3",
+            "JavaScript",
+            "Chart.js",
+            "Tailwind CSS",
+            "Lucide"
+          ]
+        },
+        {
+          "grupo": "Testes, design e deploy",
+          "itens": [
+            "Pytest",
+            "Unittest",
+            "Figma",
+            "Git",
+            "GitHub",
+            "Render"
+          ]
+        }
+      ],
+      "limitacoes": [
+        "Melhorias e validações ainda em andamento.",
+        "Os testes usam cenários simulados e não comprovam a precisão dos modelos com dados reais.",
+        "As estimativas de consumo usam coeficientes de referência."
+      ],
+      "aprendizados": [
+        "Como tratar lacunas em séries históricas sem distorcer a previsão.",
+        "Como avaliar um modelo de previsão usando só o passado para prever cada período."
+      ]
+    },
+    "subtitulo": "Sistema de análise e previsão de demanda para uma iniciativa comunitária",
+    "ano": 2026,
+    "categoriaRotulo": "Ciência de Dados · Estatística Aplicada · Web",
+    "tecnologiasCard": [
+      "Python",
+      "Pandas",
+      "scikit-learn",
+      "Flask",
+      "PostgreSQL",
+      "Chart.js"
+    ],
+    "origem": "Empreendedorismo — Fatec Sebrae"
   },
   {
     "slug": "black-in-tech",
-    "nome": "Black in Tech — App BiT",
-    "resumo": "Plataforma de matching inclusivo criada no Hackathon Wongola 2026 para conectar empresas a profissionais de grupos sub-representados, com indicadores de diversidade e ESG.",
+    "nome": "App BiT — Matching Inclusivo e Insights ESG",
+    "resumo": "Plataforma de matching inclusivo que nossa equipe criou no Hackathon Wongola 2026 para conectar empresas a profissionais de grupos sub-representados. Atuei principalmente como analista de dados, nos indicadores de diversidade e nos insights ESG, e apoiei o front-end e a prototipação. Fomos finalistas.",
     "destaque": 4,
-    "categorias": ["Inteligência Artificial", "Análise de Dados", "Desenvolvimento Full Stack", "Desenvolvimento Frontend", "Geoprocessamento", "Impacto Social"],
-    "tecnologias": ["React", "Ionic", "TypeScript", "Python", "FastAPI", "Vercel", "Render", "Figma"],
-    "tipo": ["hackathon"],
+    "categorias": [
+      "Análise de Dados",
+      "Inteligência Artificial",
+      "Desenvolvimento Frontend",
+      "UI/UX Design",
+      "Geoprocessamento",
+      "Impacto Social"
+    ],
+    "tecnologias": [
+      "React",
+      "Ionic",
+      "TypeScript",
+      "CSS",
+      "Python",
+      "FastAPI",
+      "Swagger",
+      "Figma",
+      "Vercel",
+      "Render",
+      "Git",
+      "GitHub"
+    ],
+    "tipo": [
+      "hackathon"
+    ],
     "equipe": true,
-    "status": "Protótipo de hackathon",
-    "conquistas": [],
+    "status": "Protótipo publicado",
+    "conquistas": [
+      "Finalista — Hackathon Wongola 2026"
+    ],
     "links": {
       "github": "https://github.com/Manuellasantos/Black-In-Tech",
-      "deploy": "https://app-bit-hack.vercel.app/login",
-      "figma": "https://www.figma.com/design/p6GBPhw7npHPgL677gBYPR/App-Bit?node-id=0-1&t=Dlq1ElBtnjReEvM5-1"
+      "deploy": "https://app-bit-hack.vercel.app",
+      "figma": "https://www.figma.com/design/p6GBPhw7npHPgL677gBYPR/App-Bit?node-id=0-1&t=Dlq1ElBtnjReEvM5-1",
+      "extras": [
+        {
+          "rotulo": "Vídeo de demonstração",
+          "url": "https://youtu.be/kecfVl9KGLk?si=Eax3pLsHiRZ0gsAl"
+        },
+        {
+          "rotulo": "API",
+          "url": "https://black-in-tech.onrender.com"
+        },
+        {
+          "rotulo": "Swagger",
+          "url": "https://black-in-tech.onrender.com/docs"
+        }
+      ]
     },
     "imagens": [
-      { "src": "img/projetos/bit-1.webp", "alt": "Dashboard do App BiT com indicadores e gráficos de diversidade", "real": true },
-      { "src": "img/projetos/bit-2.webp", "alt": "Tela de resultados de matching com ranking de compatibilidade de candidatos", "real": true },
-      { "src": "img/projetos/bit-3.webp", "alt": "Tela de Insights ESG com métricas de inclusão e mapa de concentração de talentos", "real": true }
+      {
+        "src": "img/projetos/bit-1.webp",
+        "alt": "Dashboard do App BiT com indicadores e gráficos de diversidade"
+      },
+      {
+        "src": "img/projetos/bit-4.webp",
+        "alt": "Tela de publicação de vaga, com requisitos e habilidades"
+      },
+      {
+        "src": "img/projetos/bit-2.webp",
+        "alt": "Resultados de matching com ranking de compatibilidade de candidatos"
+      },
+      {
+        "src": "img/projetos/bit-3.webp",
+        "alt": "Tela de Insights ESG com métricas de inclusão e mapa de concentração de talentos"
+      },
+      {
+        "src": "img/projetos/bit-5.webp",
+        "alt": "Versão mobile do App BiT",
+        "mobile": true
+      }
     ],
     "detalhes": {
-      "contexto": "Desenvolvido durante o Hackathon Wongola 2026.",
-      "problema": "Empresas podem ter dificuldade para encontrar profissionais de grupos sub-representados, reduzir possíveis vieses no processo seletivo e acompanhar indicadores de diversidade e metas ESG.",
-      "objetivo": "Usar dados, IA e informações geográficas para apoiar o processo de seleção.",
-      "fontes": [],
-      "metodologia": "Frontend em Ionic React consumindo uma API REST em FastAPI que concentra o motor de matching e insights.",
-      "tratamento": [],
-      "arquitetura": "fullstack",
-      "funcionalidades": ["Cadastro e publicação de vagas", "Definição de requisitos e habilidades", "Recomendação de candidatos e ranking de compatibilidade", "Indicadores de diversidade", "Mapa de concentração de talentos por região", "Acompanhamento de informações ESG"],
-      "calculos": [],
-      "contribuicao": "Data Analyst e Front-End Developer, segundo a tabela de equipe do repositório (com Daissa e Jadson Sousa Mattos).",
-      "resultados": null,
-      "limitacoes": ["Protótipo de hackathon: não há evidência de que a solução elimine vieses ou garanta resultados de inclusão"],
-      "aprendizados": ["Traduzir um problema social em indicadores", "Trabalhar sob prazo curto em equipe multidisciplinar"]
-    }
+      "contexto": "Projeto em equipe criado no Hackathon Wongola 2026, para o desafio de Matching Inclusivo. O App BiT conecta empresas a profissionais de grupos sub-representados usando dados, inteligência artificial e informações geográficas.",
+      "problema": "Empresas podem ter dificuldade para encontrar profissionais de grupos sub-representados, acompanhar indicadores de diversidade e inclusão e montar estratégias alinhadas aos seus objetivos de ESG.",
+      "objetivo": "Reunir em uma plataforma a publicação de vagas, a recomendação de candidatos e os indicadores que ajudam a empresa a acompanhar diversidade e inclusão.",
+      "contribuicao": "Analista de dados (atuação principal), com apoio no front-end e na prototipação. Projeto em equipe com Daissa e Jadson Sousa Mattos.",
+      "atuacao": [
+        {
+          "titulo": "Análise de dados",
+          "texto": "Foi a minha atuação principal e a primeira vez que trabalhei como analista de dados em uma equipe de desenvolvimento. Ajudei a definir o que a plataforma precisava analisar, organizei as informações usadas pelo sistema e apoiei a estruturação dos indicadores de diversidade e inclusão. Também colaborei na definição do que aparece nos dashboards, na concepção das visualizações e na organização dos insights de ESG."
+        },
+        {
+          "titulo": "Front-end e prototipação",
+          "texto": "Como atuação secundária, participei da prototipação e do desenvolvimento colaborativo das interfaces, apoiando a implementação dos componentes visuais e a forma de apresentar os indicadores e as visualizações para quem usa a plataforma."
+        }
+      ],
+      "metodologia": "A arquitetura tem três partes: o front-end em Ionic React conversa por uma API REST em FastAPI, que concentra o motor de matching e de insights. O algoritmo de matching foi implementado por outros integrantes da equipe.",
+      "secoes": [
+        {
+          "titulo": "Dados e ESG",
+          "texto": [
+            "O projeto se conecta principalmente ao S de ESG: diversidade, equidade, inclusão e acesso a oportunidades. Também toca a governança, ao usar indicadores para apoiar decisões da empresa."
+          ]
+        }
+      ],
+      "funcionalidadesNota": "Entregas da equipe.",
+      "funcionalidades": [
+        "Autenticação e cadastro empresarial",
+        "Dashboard com indicadores e gráficos de diversidade",
+        "Publicação de vagas com requisitos e habilidades",
+        "Recomendação de candidatos e ranking de compatibilidade",
+        "Indicadores de diversidade e inclusão e insights ESG",
+        "Mapa de concentração geográfica de talentos",
+        "Perfil da empresa e abertura de chamados de suporte"
+      ],
+      "resultados": "Nossa equipe chegou à final do Hackathon Wongola 2026. Como parte da premiação, visitei a Oracle com outros participantes premiados e conheci algumas das soluções desenvolvidas pela empresa. O protótipo está publicado, com API documentada no Swagger e vídeo de demonstração.",
+      "stack": [
+        {
+          "grupo": "Front-end",
+          "itens": [
+            "Ionic React",
+            "React 18",
+            "TypeScript",
+            "CSS"
+          ]
+        },
+        {
+          "grupo": "Back-end",
+          "itens": [
+            "Python 3.12",
+            "FastAPI",
+            "API REST",
+            "Swagger"
+          ]
+        },
+        {
+          "grupo": "Prototipação",
+          "itens": [
+            "Figma"
+          ]
+        },
+        {
+          "grupo": "Hospedagem e versionamento",
+          "itens": [
+            "Vercel",
+            "Render",
+            "Git",
+            "GitHub"
+          ]
+        }
+      ],
+      "limitacoes": [
+        "Protótipo de hackathon: não há evidência de que a solução elimine vieses nem de que os impactos sociais tenham sido comprovados."
+      ],
+      "aprendizados": [
+        "Como a análise de dados entra no desenvolvimento de um produto, e não só no final.",
+        "Trabalhar em equipe multidisciplinar com prazo curto: organizar prioridades e administrar melhor o meu tempo."
+      ]
+    },
+    "ano": 2026,
+    "categoriaRotulo": "Análise de Dados · ESG · IA · Web",
+    "tecnologiasCard": [
+      "Ionic",
+      "React",
+      "TypeScript",
+      "Python",
+      "FastAPI",
+      "Figma"
+    ],
+    "origem": "Hackathon Wongola 2026"
   },
   {
     "slug": "vagalume",
     "nome": "Vagalume",
-    "resumo": "MVP acadêmico de rotas a pé que ajuda mulheres a comparar trajetos com dados de iluminação pública, pontos de apoio e avaliações colaborativas.",
+    "resumo": "MVP de rotas a pé que ajuda mulheres a comparar trajetos com dados de iluminação pública, pontos de apoio e avaliações colaborativas. Trabalhei no UX/UI, na engenharia de prompts do desenvolvimento com Claude Code e na Lume, assistente virtual integrada à API do Google Gemini.",
     "destaque": 5,
-    "categorias": ["Desenvolvimento Frontend", "Inteligência Artificial", "Geoprocessamento", "Impacto Social"],
-    "tecnologias": ["JavaScript", "React", "Vite", "Leaflet", "OpenStreetMap", "OSRM", "Google Gemini API", "VLibras", "Vercel"],
-    "tipo": ["academico"],
+    "categorias": [
+      "Inteligência Artificial",
+      "Engenharia de Prompts",
+      "Desenvolvimento Frontend",
+      "UI/UX Design",
+      "Geoprocessamento",
+      "Impacto Social"
+    ],
+    "tecnologias": [
+      "React",
+      "Vite",
+      "Leaflet",
+      "OpenStreetMap",
+      "Stadia Maps",
+      "Google Gemini API",
+      "Claude Code",
+      "VLibras",
+      "Vercel",
+      "Git",
+      "GitHub"
+    ],
+    "tipo": [
+      "academico"
+    ],
     "equipe": true,
-    "status": "MVP",
+    "status": "MVP publicado",
     "conquistas": [],
     "links": {
       "github": "https://github.com/alesslatorre/somos-vagalume",
-      "deploy": "https://somosvagalume.vercel.app/",
-      "figma": null
+      "deploy": "https://somosvagalume.vercel.app/"
     },
     "imagens": [
-      { "src": "img/projetos/vagalume-1.webp", "alt": "Tela do Vagalume com mapa e três alternativas de trajeto", "real": true, "mobile": true },
-      { "src": "img/projetos/vagalume-2.webp", "alt": "Tela inicial do aplicativo Vagalume", "real": true, "mobile": true },
-      { "src": "img/projetos/vagalume-3.webp", "alt": "Conversa com a Lume, assistente virtual do Vagalume", "real": true, "mobile": true }
+      {
+        "src": "img/projetos/vagalume-1.webp",
+        "alt": "Tela do Vagalume com mapa e três alternativas de trajeto",
+        "mobile": true
+      },
+      {
+        "src": "img/projetos/vagalume-2.webp",
+        "alt": "Tela inicial do aplicativo Vagalume",
+        "mobile": true
+      },
+      {
+        "src": "img/projetos/vagalume-3.webp",
+        "alt": "Conversa com a Lume, assistente virtual do Vagalume",
+        "mobile": true
+      }
     ],
     "detalhes": {
-      "contexto": "MVP acadêmico desenvolvido na Fatec, com região piloto em Campos Elíseos, Santa Cecília e Bom Retiro, em São Paulo.",
-      "problema": "Informações que ajudam a escolher um percurso a pé — iluminação, locais de apoio e experiências de outras pessoas — costumam estar dispersas.",
-      "objetivo": "Reunir dados geográficos, iluminação pública e avaliações colaborativas para apoiar a escolha de trajetos.",
-      "fontes": ["Dados públicos de iluminação do GeoSampa", "OpenStreetMap", "Avaliações colaborativas das usuárias"],
-      "metodologia": "Rotas calculadas com OSRM sobre OpenStreetMap e exibidas no Leaflet, enriquecidas com iluminação e pontos de apoio próximos.",
-      "tratamento": [],
-      "arquitetura": "frontend",
-      "funcionalidades": ["Até três alternativas de rota com tempo, distância e iluminação", "Avaliações colaborativas", "Compartilhamento de percursos", "Botão SOS com mensagem no WhatsApp", "Clube das Lumes (gamificação)", "Lume, assistente com Google Gemini", "Acessibilidade: VLibras, modos para daltonismo, alto contraste e ajuste de texto"],
-      "calculos": [],
-      "contribuicao": "Projeto em equipe com Alessandra La Torre, Matheus Bonfim, Fernanda Marques e Mayra. A divisão individual não está detalhada no repositório.",
-      "resultados": null,
-      "limitacoes": ["Ferramenta de apoio à decisão: não garante a segurança de nenhum percurso", "Cobertura limitada à região piloto"],
-      "aprendizados": ["Integrar dados geográficos públicos a uma interface acessível"]
-    }
+      "contexto": "Projeto acadêmico em equipe na Fatec Sebrae. Desenvolvemos um aplicativo web de rotas a pé para apoiar os deslocamentos de mulheres, com região piloto em Campos Elíseos, Santa Cecília e Bom Retiro, em São Paulo.",
+      "problema": "Informações que ajudam a escolher um caminho, como iluminação pública, locais de apoio e a experiência de outras pessoas, costumam estar espalhadas.",
+      "objetivo": "Reunir essas informações em um só lugar para ajudar na escolha do percurso e incentivar a colaboração entre mulheres. O Vagalume não garante a segurança de nenhum trajeto.",
+      "contribuicao": "UX/UI, engenharia de prompts, desenvolvimento assistido por IA e integração da Lume com o Google Gemini. Projeto em equipe com Alessandra La Torre, Matheus Bonfim, Fernanda Marques e Mayra.",
+      "minhaStack": [
+        "Claude Code",
+        "Google Gemini API"
+      ],
+      "atuacao": [
+        {
+          "titulo": "UX/UI",
+          "texto": "Trabalhei na concepção visual e na organização das interfaces: hierarquia das informações, componentes, fluxos de navegação e a forma de apresentar mapas e trajetos, aplicando princípios de acessibilidade. As interfaces foram desenvolvidas com apoio de IA, a partir das instruções que eu escrevia para melhorar o visual e o funcionamento."
+        },
+        {
+          "titulo": "Engenharia de prompts",
+          "texto": "O projeto foi desenvolvido com o Claude Code, da Anthropic, como ferramenta de apoio. Escrevi prompts estruturados com o contexto do problema e os requisitos, refinei as instruções a cada rodada, analisei as soluções propostas, pedi melhorias, explorei alternativas e participei da revisão e validação das funcionalidades. As decisões de produto, os requisitos e a avaliação dos resultados ficaram com a equipe."
+        },
+        {
+          "titulo": "Lume, a assistente com IA generativa",
+          "texto": "Atuei no desenvolvimento da Lume, integrada pela API do Google Gemini. Participei da integração, desenvolvi a experiência de conversa, escrevi e ajustei as instruções que orientam o comportamento da assistente, contextualizei as funcionalidades do Vagalume e ajudei a avaliar e refinar as respostas. A Lume explica o app e conversa de forma acolhedora, mas não é atendimento psicológico nem serviço de emergência."
+        }
+      ],
+      "secoes": [
+        {
+          "titulo": "Duas formas de usar IA",
+          "cartoes": [
+            {
+              "titulo": "Claude Code, no desenvolvimento",
+              "texto": "Ferramenta de apoio para escrever e revisar o código e as interfaces. Não aparece para quem usa o app."
+            },
+            {
+              "titulo": "Google Gemini, dentro do produto",
+              "texto": "Tecnologia integrada à Lume, a assistente virtual que as usuárias usam no aplicativo."
+            }
+          ]
+        },
+        {
+          "titulo": "Dados e mapas",
+          "texto": [
+            "Os mapas usam Leaflet, OpenStreetMap e Stadia Maps, com dados públicos de iluminação do GeoSampa e as avaliações das usuárias. Um registro de iluminação não garante que o equipamento esteja funcionando, e cada avaliação é a percepção de uma pessoa. Os algoritmos de rota e o tratamento dos dados geográficos foram trabalho da equipe."
+          ]
+        }
+      ],
+      "funcionalidadesNota": "Entregas da equipe.",
+      "funcionalidades": [
+        "Até três alternativas de rota a pé, com distância, tempo, iluminação cadastrada, pontos de apoio e avaliações",
+        "Navegação passo a passo em texto e áudio",
+        "Compartilhamento do trajeto com pessoas de confiança",
+        "Avaliação colaborativa de iluminação, movimento e sensação de segurança",
+        "SOS com mensagem no WhatsApp para contatos de confiança e atalhos para 190 e 180",
+        "Lume, assistente virtual com Google Gemini",
+        "Acessibilidade: VLibras, modos para daltonismo, alto contraste, ajuste do texto e orientações em áudio",
+        "Clube das Lumes, com Luzes, selos e catálogo demonstrativo de benefícios"
+      ],
+      "resultados": "MVP publicado, com região piloto em três bairros de São Paulo, mapas interativos, dados públicos integrados, assistente com IA generativa, recursos de acessibilidade, avaliações colaborativas e gamificação.",
+      "fontes": [
+        "GeoSampa — dados públicos de iluminação",
+        "OpenStreetMap",
+        "Avaliações colaborativas das usuárias"
+      ],
+      "stack": [
+        {
+          "grupo": "Front-end",
+          "itens": [
+            "React",
+            "Vite"
+          ]
+        },
+        {
+          "grupo": "Mapas",
+          "itens": [
+            "Leaflet",
+            "OpenStreetMap",
+            "Stadia Maps"
+          ]
+        },
+        {
+          "grupo": "IA",
+          "itens": [
+            "Google Gemini API (no produto)",
+            "Claude Code (no desenvolvimento)"
+          ]
+        },
+        {
+          "grupo": "Acessibilidade e publicação",
+          "itens": [
+            "VLibras",
+            "Vercel",
+            "Git",
+            "GitHub"
+          ]
+        }
+      ],
+      "limitacoes": [
+        "É uma ferramenta de apoio à decisão: não garante a segurança dos trajetos.",
+        "Cobertura limitada à região piloto."
+      ],
+      "aprendizados": [
+        "Usar IA no desenvolvimento exige requisitos claros e revisão constante do que ela propõe."
+      ]
+    },
+    "subtitulo": "Uma luz no seu caminho",
+    "ano": 2026,
+    "categoriaRotulo": "IA generativa · Web · UX/UI · Geotecnologia",
+    "tecnologiasCard": [
+      "Claude Code",
+      "Google Gemini API",
+      "React",
+      "Leaflet",
+      "OpenStreetMap",
+      "Vite"
+    ],
+    "origem": "Fatec Sebrae"
   },
   {
     "slug": "focinho-amigo",
     "nome": "Focinho Amigo",
-    "resumo": "Plataforma web da equipe Hackeridos para a OSCIP de Proteção Animal Focinho Amigo, com adoção, voluntariado, campanhas e painel administrativo.",
+    "resumo": "Plataforma web que nossa equipe desenvolveu para uma OSCIP real de proteção animal no Fatec Innovation Challenge 2026, onde ficamos em 3º lugar. Atuei como desenvolvedora back-end, criando APIs REST com Node.js, Express e TypeScript integradas ao MySQL, e como agilista, organizando tarefas e documentação.",
     "destaque": 6,
-    "categorias": ["Desenvolvimento Full Stack", "Desenvolvimento Frontend", "Desenvolvimento Backend", "Banco de Dados", "UI/UX Design", "Impacto Social"],
-    "tecnologias": ["React", "TypeScript", "Node.js", "MySQL", "Figma", "Vercel"],
-    "tipo": ["hackathon"],
+    "categorias": [
+      "Desenvolvimento Full Stack",
+      "Desenvolvimento Backend",
+      "Banco de Dados",
+      "Gestão de Projetos",
+      "Impacto Social"
+    ],
+    "tecnologias": [
+      "Node.js",
+      "Express",
+      "TypeScript",
+      "MySQL",
+      "SQL",
+      "Sequelize",
+      "Prisma",
+      "JWT",
+      "Resend",
+      "Swagger",
+      "React",
+      "Vite",
+      "Vitest",
+      "Supertest",
+      "Vercel",
+      "Render",
+      "Aiven",
+      "Notion",
+      "Figma",
+      "Git",
+      "React Router",
+      "React Icons",
+      "Google Docs",
+      "GitHub"
+    ],
+    "tipo": [
+      "hackathon"
+    ],
     "equipe": true,
-    "status": null,
-    "conquistas": ["3º lugar — Fatec Innovation Challenge 2026"],
+    "status": "Concluído, com documentação de transição",
+    "conquistas": [
+      "3º lugar — Fatec Innovation Challenge 2026"
+    ],
     "links": {
       "github": "https://github.com/nanda-marques/fic2026-fatec-sebrae-hackeridos",
       "deploy": "https://fic2026-fatec-sebrae-hackeridos.vercel.app/",
-      "figma": "https://www.figma.com/design/aGcBilq5WAKQM6nO0ikLXo/Focinho-Amigo---Website?node-id=0-1&t=OMEz0nfvKt0uXElw-1"
+      "figma": "https://www.figma.com/design/aGcBilq5WAKQM6nO0ikLXo/Focinho-Amigo---Website",
+      "extras": [
+        {
+          "rotulo": "Notícia no portal da Fatec Sebrae",
+          "url": "https://fatecsebrae.cps.sp.gov.br/equipe-hackeridos-conquista-o-3o-lugar-no-fatec-innovation-challenge-2026/"
+        }
+      ]
     },
     "imagens": [
-      { "src": "img/projetos/focinho-1.webp", "alt": "Página inicial do site Focinho Amigo", "real": true },
-      { "src": "img/projetos/focinho-2.webp", "alt": "Painel administrativo do Focinho Amigo para gerenciar animais e publicações", "real": true },
-      { "src": "img/projetos/focinho-3.webp", "alt": "Equipe Hackeridos com o troféu de 3º lugar no Fatec Innovation Challenge 2026", "real": true }
+      {
+        "src": "img/projetos/focinho-1.webp",
+        "alt": "Página inicial do site Focinho Amigo"
+      },
+      {
+        "src": "img/projetos/focinho-2.webp",
+        "alt": "Painel administrativo do Focinho Amigo para gerenciar animais e publicações"
+      },
+      {
+        "src": "img/projetos/focinho-3.webp",
+        "alt": "Equipe Hackeridos com o troféu de 3º lugar no Fatec Innovation Challenge 2026"
+      }
     ],
     "detalhes": {
-      "contexto": "Desafio do Fatec Innovation Challenge 2026 proposto pela OSCIP de Proteção Animal Focinho Amigo.",
-      "problema": "A organização concilia divulgação de animais, atendimento, voluntários e campanhas com demandas concentradas no WhatsApp e muitas tarefas manuais.",
-      "objetivo": "Centralizar a presença digital e oferecer ferramentas de gestão para a equipe dedicar mais tempo à proteção animal.",
-      "fontes": [],
-      "metodologia": "Plataforma com frontend, API e banco de dados, planejada a partir das necessidades da organização.",
-      "tratamento": [],
-      "arquitetura": "fullstack",
-      "funcionalidades": ["Conteúdo institucional", "Vitrine de animais para adoção", "Apadrinhamento e voluntariado", "Campanhas, eventos e newsletter", "Painel administrativo com autenticação"],
-      "calculos": [],
-      "contribuicao": "Projeto da equipe Hackeridos (Fernanda, Matheus, Mayra e Manuella). A divisão individual não está detalhada no repositório.",
-      "resultados": "3º lugar no Fatec Innovation Challenge 2026. A redução de demandas no WhatsApp citada no repositório é uma meta projetada, não um resultado medido.",
-      "limitacoes": [],
-      "aprendizados": ["Desenvolver para um cliente real com necessidades concretas"]
-    }
+      "contexto": "Durante o Fatec Innovation Challenge 2026, nossa equipe, a Hackeridos, da Fatec Sebrae, desenvolveu uma plataforma web para a OSCIP de Proteção Animal Focinho Amigo, uma organização real.",
+      "problema": "A organização dependia muito das redes sociais e do WhatsApp, tinha informações espalhadas, processos manuais e acabava perdendo oportunidades de se aproximar de adotantes, voluntários e apoiadores.",
+      "objetivo": "Ampliar a visibilidade da ONG, criar uma comunidade própria, diminuir a dependência das redes sociais e simplificar os processos internos.",
+      "contribuicao": "Desenvolvedora back-end e agilista, com atuação complementar em banco de dados. Projeto da equipe Hackeridos (Fernanda, Matheus, Mayra e eu).",
+      "minhaStack": [
+        "Node.js",
+        "Express",
+        "TypeScript",
+        "MySQL",
+        "SQL",
+        "Notion",
+        "Google Docs"
+      ],
+      "atuacao": [
+        {
+          "titulo": "Back-end",
+          "texto": "Foi a minha principal atuação técnica. Desenvolvi APIs REST, rotas e endpoints com Node.js, Express e TypeScript e fiz a integração com o MySQL. Também identifiquei e corrigi bugs, resolvi inconsistências na comunicação entre a aplicação e o banco, ajustei a formatação dos dados, mantive as funcionalidades que desenvolvi e ajudei a integrar as partes da aplicação."
+        },
+        {
+          "titulo": "Gestão ágil",
+          "texto": "Como agilista, organizei e deleguei tarefas com Kanban no Notion, acompanhei atividades, prazos e entregas e alinhei as demandas entre a equipe. Também cuidei da organização da documentação técnica, escrita de forma colaborativa no Google Docs."
+        },
+        {
+          "titulo": "Banco de dados",
+          "texto": "Atuei de forma complementar: revisei a documentação, as tabelas e as entidades, fiz ajustes com SQL e corrigi inconsistências de formatação e persistência que apareceram na integração com o back-end."
+        }
+      ],
+      "metodologia": "A aplicação separa front-end, back-end e banco de dados, que conversam por uma API REST. O Sequelize faz o acesso aos dados e o Prisma cuida da estrutura do banco e das migrations.",
+      "secoes": [
+        {
+          "titulo": "Impacto esperado",
+          "texto": [
+            "Estas são metas projetadas para a organização, não resultados medidos."
+          ],
+          "itens": [
+            "Mais presença digital e visibilidade para os animais",
+            "Uma comunidade própria e menos dependência das redes sociais",
+            "Processos administrativos mais simples",
+            "Meta de reduzir em até 70% a sobrecarga no WhatsApp",
+            "Meta de eliminar a transcrição manual de fichas com a sincronização de planilhas"
+          ]
+        }
+      ],
+      "funcionalidadesNota": "Entregas da equipe.",
+      "funcionalidades": [
+        "Site institucional",
+        "Vitrine de animais para adoção",
+        "Apadrinhamento e voluntariado",
+        "Campanhas e eventos",
+        "Formas de contribuição reunidas em um só lugar",
+        "Newsletter",
+        "Painel administrativo com autenticação",
+        "Gerenciamento de animais e publicações"
+      ],
+      "resultados": "Ficamos em 3º lugar no Fatec Innovation Challenge 2026, promovido pela Venturus e pela Fundação Iochpe, em uma edição com equipes de outras 18 Fatecs e instituições parceiras. Representamos a Fatec Sebrae na sede da Venturus, em Campinas, e a conquista foi destaque no portal da faculdade. A plataforma foi feita para uso real, e deixamos uma documentação de transição para orientar a implementação e a continuidade pela ONG.",
+      "stack": [
+        {
+          "grupo": "Back-end",
+          "itens": [
+            "Node.js",
+            "Express",
+            "TypeScript",
+            "Sequelize",
+            "Prisma",
+            "JWT",
+            "Resend",
+            "Swagger"
+          ]
+        },
+        {
+          "grupo": "Banco de dados",
+          "itens": [
+            "MySQL",
+            "SQL"
+          ]
+        },
+        {
+          "grupo": "Front-end",
+          "itens": [
+            "React",
+            "TypeScript",
+            "Vite",
+            "React Router",
+            "React Icons"
+          ]
+        },
+        {
+          "grupo": "Testes",
+          "itens": [
+            "Vitest",
+            "Supertest"
+          ]
+        },
+        {
+          "grupo": "Hospedagem",
+          "itens": [
+            "Vercel",
+            "Render",
+            "Aiven"
+          ]
+        },
+        {
+          "grupo": "Gestão e design",
+          "itens": [
+            "Notion",
+            "Kanban",
+            "Google Docs",
+            "Figma",
+            "Git",
+            "GitHub"
+          ]
+        }
+      ],
+      "aprendizados": [
+        "Conciliar o trabalho técnico no back-end com a organização da equipe.",
+        "Desenvolver para um cliente real, com necessidades concretas."
+      ]
+    },
+    "subtitulo": "Tecnologia a serviço da proteção animal",
+    "ano": 2026,
+    "categoriaRotulo": "Desenvolvimento Web · Impacto Social · Gestão de Projetos",
+    "tecnologiasCard": [
+      "Node.js",
+      "TypeScript",
+      "Express",
+      "MySQL",
+      "SQL",
+      "Notion"
+    ],
+    "origem": "Equipe Hackeridos · Fatec Sebrae"
   },
   {
     "slug": "analise-aws",
-    "nome": "Análise AWS",
-    "resumo": "Script Python que lê casos publicados de redução de custos com S3, EC2 e RDS, resume os dados no terminal e gera dois gráficos.",
+    "nome": "Análise de Custos e Otimização com AWS",
+    "resumo": "Projeto do curso da TOTVS em que pesquisei nove estudos de caso de empresas que reduziram custos com Amazon S3, EC2 e RDS. Montei a base em CSV, tratei os dados com Pandas e criei gráficos em Matplotlib, sempre deixando claras as limitações de cada caso.",
     "destaque": null,
-    "categorias": ["Infraestrutura e Cloud Computing", "Análise de Dados"],
-    "tecnologias": ["Python", "Pandas", "Matplotlib", "AWS"],
-    "tipo": ["pessoal"],
+    "categorias": [
+      "Análise de Dados",
+      "Infraestrutura e Cloud Computing"
+    ],
+    "tecnologias": [
+      "Python",
+      "Pandas",
+      "Matplotlib",
+      "CSV",
+      "Amazon S3",
+      "Amazon EC2",
+      "Amazon RDS",
+      "AWS Graviton"
+    ],
+    "tipo": [
+      "pessoal"
+    ],
     "equipe": false,
-    "status": null,
+    "status": "Concluído",
     "origem": "Curso TOTVS — Fundamentos de Engenharia de Dados e Machine Learning",
     "conquistas": [],
     "links": {
-      "github": "https://github.com/Manuellasantos/Analise-AWS",
-      "deploy": null,
-      "figma": null
+      "github": "https://github.com/Manuellasantos/Analise-AWS"
     },
     "imagens": [
-      { "src": "img/projetos/aws-1.webp", "alt": "Gráfico de barras com a redução de custo de cada um dos nove casos AWS", "real": true },
-      { "src": "img/projetos/aws-2.webp", "alt": "Gráfico com a menor e a maior redução de custo por serviço: S3, EC2 e RDS", "real": true }
+      {
+        "src": "img/projetos/aws-1.webp",
+        "alt": "Gráfico de barras com a redução de custo de cada um dos nove casos AWS"
+      },
+      {
+        "src": "img/projetos/aws-2.webp",
+        "alt": "Gráfico com a menor e a maior redução de custo por serviço: S3, EC2 e RDS"
+      }
     ],
     "detalhes": {
-      "contexto": "Projeto da trilha TOTVS — Fundamentos de Engenharia de Dados e Machine Learning.",
-      "problema": "Entender, com casos publicados, onde S3, EC2 e RDS geraram economia.",
-      "objetivo": "Organizar casos reais em um CSV e comunicar a faixa de redução por serviço.",
-      "fontes": ["9 estudos de caso e posts publicados pela AWS (3 por serviço), com links no CSV"],
-      "metodologia": "Leitura do CSV com Pandas, validação de colunas, resumo no terminal e dois gráficos em Matplotlib.",
-      "tratamento": ["Exclusão de casos sem relação com os três serviços ou sem número verificável"],
-      "arquitetura": null,
-      "funcionalidades": ["Resumo dos casos no terminal", "Gráfico de redução por caso", "Gráfico de faixa (mínimo e máximo) por serviço"],
-      "calculos": ["Menor e maior redução percentual por serviço"],
-      "contribuicao": "Projeto individual.",
-      "resultados": null,
-      "limitacoes": ["É uma análise de dados sobre serviços AWS, não uma implantação de infraestrutura", "Percentuais com bases de comparação diferentes não são diretamente comparáveis", "Casos publicados pela própria AWS: possível viés de seleção"],
-      "aprendizados": ["Documentar fontes e limitações tanto quanto os resultados"]
-    }
+      "contexto": "Projeto prático do curso TOTVS — Fundamentos de Engenharia de Dados e Machine Learning. Quis entender estratégias de otimização de custos em nuvem a partir de casos reais, olhando também para o contexto e os limites de cada estudo.",
+      "problema": "Os números de economia divulgados pelas empresas usam bases de comparação diferentes e nem sempre são comparáveis entre si.",
+      "objetivo": "Organizar casos documentados de redução de custos com S3, EC2 e RDS e comunicar as faixas encontradas sem exagerar o que os dados permitem concluir.",
+      "contribuicao": "Projeto individual: pesquisa, base de dados, análise, gráficos e documentação.",
+      "minhaStack": [
+        "Python",
+        "Pandas",
+        "Matplotlib",
+        "CSV"
+      ],
+      "atuacao": [
+        {
+          "titulo": "Pesquisa e coleta",
+          "texto": "Pesquisei estudos de caso publicados pela AWS, selecionei os que tinham resultados quantitativos documentados, identifiquei os serviços e as bases de comparação, deixei de fora os casos sem informação suficiente e registrei as fontes originais."
+        },
+        {
+          "titulo": "Base de dados e tratamento",
+          "texto": "Construí uma base própria em CSV, padronizei as informações, organizei percentuais, contextos e fontes e preparei os dados com Pandas, validando se as colunas necessárias existiam."
+        },
+        {
+          "titulo": "Análise, gráficos e código",
+          "texto": "Fiz a análise descritiva, encontrei o menor e o maior valor por serviço e analisei criticamente as bases de comparação e os possíveis vieses. Escrevi o programa em Python com funções separadas para leitura, validação, processamento e visualização, e gerei os gráficos em Matplotlib com estilo próprio (.mplstyle), exportados em PNG."
+        }
+      ],
+      "metodologia": "O programa lê o CSV, mostra um resumo no terminal e gera dois gráficos: a redução de cada caso e a faixa (mínimo e máximo) por serviço.",
+      "etapas": [
+        {
+          "nome": "Pesquisa",
+          "resumo": "Estudos de caso",
+          "texto": "Pesquisa documental em estudos de caso publicados pela AWS."
+        },
+        {
+          "nome": "Seleção",
+          "resumo": "Critérios",
+          "texto": "Ficaram só os casos com resultado quantitativo e serviço identificado."
+        },
+        {
+          "nome": "Base em CSV",
+          "resumo": "Estruturação",
+          "texto": "Percentuais, contextos e fontes organizados em um CSV próprio."
+        },
+        {
+          "nome": "Validação",
+          "resumo": "Pandas",
+          "texto": "Leitura e validação das colunas com Pandas."
+        },
+        {
+          "nome": "Análise",
+          "resumo": "Descritiva",
+          "texto": "Menor e maior redução por serviço e leitura crítica das bases de comparação."
+        },
+        {
+          "nome": "Gráficos",
+          "resumo": "Matplotlib",
+          "texto": "Dois gráficos exportados em PNG, com estilo definido em .mplstyle."
+        }
+      ],
+      "secoes": [
+        {
+          "titulo": "Os nove casos",
+          "cartoes": [
+            {
+              "titulo": "Amazon S3 · 60% a 80%",
+              "texto": "Autodesk (até 75%, backups), Shutterstock (até 60%, alguns buckets) e WeatherBug (80%, em seis meses)."
+            },
+            {
+              "titulo": "Amazon EC2 · 19% a 53%",
+              "texto": "Foursquare (53%, comparado à hospedagem própria), Typeform (19%, Graviton) e Sensor Tower (até 20%, Graviton)."
+            },
+            {
+              "titulo": "Amazon RDS · 10% a 52%",
+              "texto": "Mendix (10%, Graviton), Omnissa (39%, migração para RDS e EC2) e EDF (52%, custo operacional de TI)."
+            }
+          ],
+          "nota": "São percentuais divulgados nos estudos de caso, não economias obtidas por mim. Com esses dados não dá para concluir que um serviço seja mais econômico que outro."
+        }
+      ],
+      "entregas": [
+        "Nove estudos de caso de três serviços AWS",
+        "Base de dados estruturada em CSV",
+        "Dois gráficos analíticos",
+        "Documentação das fontes e das limitações"
+      ],
+      "fontes": [
+        "9 estudos de caso e posts publicados pela AWS, com os links no CSV do repositório"
+      ],
+      "stack": [
+        {
+          "grupo": "Usado no código",
+          "itens": [
+            "Python",
+            "Pandas",
+            "Matplotlib",
+            "Matplotlib Style Sheets",
+            "CSV"
+          ]
+        },
+        {
+          "grupo": "Serviços estudados",
+          "itens": [
+            "Amazon S3",
+            "Amazon EC2",
+            "Amazon RDS",
+            "AWS Graviton"
+          ]
+        },
+        {
+          "grupo": "Conceitos",
+          "itens": [
+            "Cloud computing",
+            "Otimização de custos",
+            "Fundamentos de FinOps"
+          ]
+        }
+      ],
+      "limitacoes": [
+        "É uma análise de dados sobre serviços AWS, não uma implantação de infraestrutura nem integração com as APIs da AWS.",
+        "Cada estudo usa uma base de comparação diferente, e alguns valores são reduções \"de até\".",
+        "As fontes são da própria AWS, o que pode trazer viés de seleção, e a amostra tem só nove casos.",
+        "Não há dados financeiros suficientes para calcular economia em dinheiro, ROI ou TCO.",
+        "Alguns casos envolvem mais de um serviço, outros estão ligados à migração para Graviton, e o da Foursquare é de 2012."
+      ],
+      "aprendizados": [
+        "Documentar fontes e limitações tanto quanto os resultados."
+      ]
+    },
+    "categoriaRotulo": "Análise de Dados · Cloud Computing · Data Viz",
+    "tecnologiasCard": [
+      "Python",
+      "Pandas",
+      "Matplotlib",
+      "CSV"
+    ]
   },
   {
     "slug": "dashboard-excel",
     "nome": "Dashboard de Vendas em Excel",
-    "resumo": "Dashboard em Excel com dados fictícios de vendas, da organização dos dados às tabelas dinâmicas, gráficos e indicadores.",
+    "resumo": "Projeto pessoal para praticar Excel com dados fictícios de vendas: organizei a base, usei fórmulas e tabelas dinâmicas para consolidar as informações e montei um dashboard com gráficos e indicadores. Fiz tudo em tons de rosa, minha cor preferida.",
     "destaque": null,
-    "categorias": ["Análise de Dados", "Business Intelligence"],
-    "tecnologias": ["Excel"],
-    "tipo": ["pessoal"],
+    "categorias": [
+      "Análise de Dados",
+      "Business Intelligence"
+    ],
+    "tecnologias": [
+      "Excel"
+    ],
+    "tipo": [
+      "pessoal"
+    ],
     "equipe": false,
-    "status": null,
+    "status": "Concluído",
     "dadosFicticios": true,
     "conquistas": [],
     "links": {
-      "github": "https://github.com/Manuellasantos/dashboard-vendas-excel",
-      "deploy": null,
-      "figma": null
+      "github": "https://github.com/Manuellasantos/dashboard-vendas-excel"
     },
     "imagens": [
-      { "src": "img/projetos/excel-1.webp", "alt": "Dashboard de vendas em Excel em tons de rosa, com indicadores e gráficos (dados fictícios)", "real": true }
+      {
+        "src": "img/projetos/excel-1.webp",
+        "alt": "Dashboard de vendas em Excel em tons de rosa, com indicadores e gráficos (dados fictícios)"
+      }
     ],
     "detalhes": {
-      "contexto": "Projeto de prática de Excel com dados de vendas fictícios.",
-      "problema": null,
-      "objetivo": "Treinar todo o fluxo: organizar dados, aplicar fórmulas, criar tabelas dinâmicas e montar um dashboard.",
-      "fontes": ["Dados fictícios criados exclusivamente para praticar"],
-      "metodologia": null,
-      "tratamento": ["Organização das tabelas", "Tratamento de datas com TEXTO, ANO e DATA"],
-      "arquitetura": null,
-      "funcionalidades": ["Indicadores de vendas", "Tabelas dinâmicas", "Gráficos"],
-      "calculos": ["PROCV para busca", "Operações aritméticas para valores e diferenças"],
+      "contexto": "Projeto pessoal para melhorar meu Excel aplicando organização, tratamento, análise e visualização de dados em um cenário fictício de vendas.",
+      "objetivo": "Transformar registros de vendas em informações organizadas, indicadores e gráficos fáceis de ler.",
       "contribuicao": "Projeto individual.",
-      "resultados": null,
-      "limitacoes": ["Dados fictícios: os números não representam vendas reais"],
-      "aprendizados": ["Apresentar dados de forma simples e fácil de acompanhar"]
-    }
+      "minhaStack": [
+        "Excel"
+      ],
+      "atuacao": [
+        {
+          "titulo": "Organização dos dados",
+          "texto": "Estruturei a base em tabelas, padronizei e formatei os campos, organizei as datas e usei fórmulas e referências entre células para consultar informações, fazer cálculos e preparar os dados para as tabelas dinâmicas."
+        },
+        {
+          "titulo": "Análise e dashboard",
+          "texto": "Explorei os registros, agrupei e consolidei as informações em tabelas dinâmicas e construí os indicadores. No dashboard, liguei as tabelas dinâmicas aos gráficos e pensei na hierarquia visual para que tudo fosse fácil de entender."
+        }
+      ],
+      "etapas": [
+        {
+          "nome": "Base fictícia",
+          "resumo": "Registros de vendas",
+          "texto": "Dados de vendas criados só para praticar."
+        },
+        {
+          "nome": "Organização",
+          "resumo": "Tabelas",
+          "texto": "Estruturação em tabelas, padronização dos campos e tratamento das datas."
+        },
+        {
+          "nome": "Fórmulas",
+          "resumo": "Cálculos e consultas",
+          "texto": "PROCV, TEXTO, ANO, DATA e operações aritméticas."
+        },
+        {
+          "nome": "Tabelas dinâmicas",
+          "resumo": "Consolidação",
+          "texto": "Agrupamento e agregação dos registros por categoria."
+        },
+        {
+          "nome": "Dashboard",
+          "resumo": "Gráficos e indicadores",
+          "texto": "Indicadores e gráficos ligados às tabelas dinâmicas."
+        }
+      ],
+      "secoes": [
+        {
+          "titulo": "Fórmulas que usei",
+          "cartoes": [
+            {
+              "titulo": "PROCV",
+              "texto": "Busca de informações nas tabelas."
+            },
+            {
+              "titulo": "TEXTO, ANO e DATA",
+              "texto": "Formatação de valores e organização das datas."
+            },
+            {
+              "titulo": "Operações",
+              "texto": "Multiplicação, subtração e adição para cálculos, diferenças e sequências."
+            }
+          ]
+        },
+        {
+          "titulo": "Identidade visual",
+          "texto": [
+            "Fiz o dashboard em tons de rosa, minha cor preferida, tentando juntar um visual com a minha cara e uma leitura clara dos dados."
+          ]
+        }
+      ],
+      "entregas": [
+        "Base organizada em tabelas",
+        "Tabelas dinâmicas",
+        "Dashboard com indicadores e gráficos"
+      ],
+      "fontes": [
+        "Dados fictícios criados exclusivamente para praticar"
+      ],
+      "stack": [
+        {
+          "grupo": "Ferramenta",
+          "itens": [
+            "Microsoft Excel"
+          ]
+        },
+        {
+          "grupo": "Recursos",
+          "itens": [
+            "Fórmulas e funções",
+            "Tabelas dinâmicas",
+            "Gráficos",
+            "Indicadores"
+          ]
+        },
+        {
+          "grupo": "Conceitos",
+          "itens": [
+            "Análise descritiva",
+            "Business Intelligence",
+            "Data visualization"
+          ]
+        }
+      ],
+      "limitacoes": [
+        "Os dados são fictícios: os números não representam vendas reais."
+      ],
+      "aprendizados": [
+        "Organizar bem a base antes de pensar no visual do dashboard."
+      ]
+    },
+    "categoriaRotulo": "Análise de Dados · BI · Data Viz"
   },
   {
     "slug": "memoria-viva",
     "nome": "Memória Viva",
-    "resumo": "Site oficial do aplicativo de TCC Memória Viva, que apoia pessoas com Alzheimer em estágio inicial e intermediário com fotos, áudios e mensagens do cuidador.",
+    "resumo": "TCC da Etec feito pela equipe Perpétua: um aplicativo Android que usa fotos, vídeos, áudios e mensagens para apoiar pessoas com Alzheimer e um site para apresentar e distribuir o app. Fui líder da equipe, desenvolvi o back-end do aplicativo e o front-end do site.",
     "destaque": null,
-    "categorias": ["Desenvolvimento Frontend", "UI/UX Design", "Impacto Social"],
-    "tecnologias": ["HTML", "CSS", "JavaScript", "GitHub Pages", "Figma"],
-    "tipo": ["academico"],
+    "categorias": [
+      "Desenvolvimento Frontend",
+      "Desenvolvimento Backend",
+      "UI/UX Design",
+      "Gestão de Projetos",
+      "Impacto Social"
+    ],
+    "tecnologias": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "VLibras",
+      "GitHub Pages",
+      "Figma",
+      "Android",
+      "Git",
+      "GitHub",
+      "Google Maps"
+    ],
+    "tipo": [
+      "academico"
+    ],
     "equipe": true,
-    "status": null,
-    "origem": "TCC",
+    "status": "Site publicado · app em versão beta",
+    "origem": "TCC — Etec Albert Einstein · Equipe Perpétua",
     "conquistas": [],
     "links": {
       "github": "https://github.com/Manuellasantos/website-memoria-viva",
@@ -305,95 +1614,392 @@
       "figma": "https://www.figma.com/design/AsUHuA4ACKFHGjcwjWy45Y/mem%C3%B3riaviva?node-id=0-1&t=ght77U0Dqdnnndqu-1"
     },
     "imagens": [
-      { "src": "img/projetos/memoria-1.webp", "alt": "Página inicial do site Memória Viva", "real": true }
+      {
+        "src": "img/projetos/memoria-1.webp",
+        "alt": "Página inicial do site Memória Viva"
+      }
     ],
     "detalhes": {
-      "contexto": "Site desenvolvido como parte do TCC para apresentar o aplicativo Memória Viva. O site e o aplicativo são entregas diferentes: este card trata do site.",
-      "problema": null,
-      "objetivo": "Apresentar o app, mostrar as funcionalidades e disponibilizar o download.",
-      "fontes": [],
-      "metodologia": null,
-      "tratamento": [],
-      "arquitetura": "frontend",
-      "funcionalidades": ["Página única com Início, Sobre, Funcionalidades, Equipe e Download", "Modos de cor: padrão, protanopia, deuteranopia, tritanopia e acromatopsia", "FAQ, termos de uso e política de privacidade", "Layout responsivo"],
-      "calculos": [],
-      "contribuicao": "Líder de projeto, front-end e back-end: layout, estrutura das páginas, organização do conteúdo e contribuições no back-end (segundo o README).",
-      "resultados": null,
-      "limitacoes": ["Não há comprovação de eficácia clínica do aplicativo"],
-      "aprendizados": ["Acessibilidade de cor desde o início do projeto"]
-    }
+      "contexto": "Nosso TCC na Etec Albert Einstein foi uma solução assistiva para pessoas com Alzheimer em estágio inicial e intermediário, pensando também em familiares e cuidadores. O projeto tem dois produtos: o aplicativo Android, que é o produto principal, e o site institucional, que apresenta o app, explica as funcionalidades, oferece suporte e disponibiliza o download.",
+      "problema": "Pessoas com Alzheimer podem ter dificuldade para lembrar de pessoas, se orientar no tempo e lidar com as atividades do dia a dia.",
+      "objetivo": "Apoiar o reconhecimento de pessoas, a memória autobiográfica e os vínculos afetivos a partir da história de vida de cada usuário.",
+      "contribuicao": "Líder da equipe nos dois produtos, desenvolvedora back-end do aplicativo, prototipação das telas do app no Figma e desenvolvedora front-end do site.",
+      "minhaStack": [
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "Figma"
+      ],
+      "atuacao": [
+        {
+          "titulo": "Liderança",
+          "texto": "Liderei a equipe durante todo o projeto, no aplicativo e no site. Organizei as etapas, deleguei e acompanhei as tarefas, alinhei os integrantes e cuidei da documentação técnica dos dois produtos, orientando a equipe a seguir os requisitos e acompanhando se a implementação batia com o que estava documentado. Tudo isso junto com a minha parte no desenvolvimento."
+        },
+        {
+          "titulo": "Aplicativo: back-end",
+          "texto": "Desenvolvi a lógica da aplicação, implementei funcionalidades e regras de negócio e colaborei na integração, sempre alinhando o que era implementado aos requisitos documentados."
+        },
+        {
+          "titulo": "Aplicativo: prototipação",
+          "texto": "No início do desenvolvimento, prototipei telas no Figma, organizei visualmente as funcionalidades, ajudei a definir os fluxos de navegação e criei referências visuais para o front-end mobile, pensando em acessibilidade e usabilidade. A implementação do front-end do app ficou com outros integrantes."
+        },
+        {
+          "titulo": "Site: front-end",
+          "texto": "Construí as interfaces do site com HTML5, CSS3 e JavaScript: layout, estrutura das páginas e seções, responsividade, navegação e a apresentação das funcionalidades e do download. Também colaborei nos recursos de acessibilidade."
+        }
+      ],
+      "metodologia": "O Memória Viva se apoia nos princípios da reminiscência: revisitar memórias pessoais significativas a partir de estímulos ligados à história de vida, como fotos, vídeos, áudios e mensagens. O projeto está alinhado à ODS 3 — Saúde e Bem-Estar.",
+      "secoes": [
+        {
+          "titulo": "Dois produtos, um projeto",
+          "cartoes": [
+            {
+              "titulo": "Aplicativo Android",
+              "texto": "Produto principal do TCC, disponibilizado em versão beta por APK no GitHub Releases. Minha parte: back-end e prototipação das telas."
+            },
+            {
+              "titulo": "Site institucional",
+              "texto": "Apresenta o app, explica as funcionalidades, oferece suporte e disponibiliza o download. Publicado no GitHub Pages. Minha parte: front-end."
+            }
+          ]
+        },
+        {
+          "titulo": "Funcionalidades do aplicativo",
+          "cartoes": [
+            {
+              "titulo": "Flashcards de Memória",
+              "texto": "Cartões com fotos, informações e áudios sobre pessoas e momentos importantes, para exercícios simples de reconhecimento e associação."
+            },
+            {
+              "titulo": "Meu Dia",
+              "texto": "Registro dos acontecimentos do dia com fotos e vídeos, para revisitar os momentos e apoiar a orientação temporal."
+            },
+            {
+              "titulo": "Contatos",
+              "texto": "Familiares, cuidadores e contatos de emergência, com ligação rápida e endereços abertos no Google Maps."
+            },
+            {
+              "titulo": "Áudio Explicativo",
+              "texto": "Mensagens, recados e instruções gravadas, inclusive associadas às memórias."
+            }
+          ]
+        },
+        {
+          "titulo": "Acessibilidade",
+          "texto": [
+            "O site tem cinco modos de cor (padrão, protanopia, deuteranopia, tritanopia e acromatopsia), integração com o VLibras e layout para celular, tablet e computador. O aplicativo foi pensado com navegação simples, boa legibilidade, botões acessíveis e recursos de áudio."
+          ]
+        }
+      ],
+      "funcionalidadesTitulo": "O que tem no site",
+      "funcionalidades": [
+        "Seções de início, sobre o projeto, fundamentação teórica, funcionalidades, equipe, download e contato",
+        "FAQ, termos de uso e política de privacidade",
+        "Orientações para exclusão de conta"
+      ],
+      "resultados": "O site está publicado e o aplicativo foi disponibilizado em versão beta para Android. Também entregamos os protótipos no Figma, as páginas de suporte e privacidade e a documentação dos dois produtos.",
+      "stack": [
+        {
+          "grupo": "Site",
+          "itens": [
+            "HTML5",
+            "CSS3",
+            "JavaScript",
+            "VLibras",
+            "GitHub Pages"
+          ]
+        },
+        {
+          "grupo": "Aplicativo",
+          "itens": [
+            "Android",
+            "APK via GitHub Releases",
+            "Recursos de mídia e áudio",
+            "Google Maps"
+          ]
+        },
+        {
+          "grupo": "Prototipação e versionamento",
+          "itens": [
+            "Figma",
+            "Git",
+            "GitHub"
+          ]
+        }
+      ],
+      "limitacoes": [
+        "O aplicativo não é tratamento médico nem ferramenta de diagnóstico, e não há comprovação clínica dos benefícios.",
+        "O app está em versão beta."
+      ],
+      "aprendizados": [
+        "Liderar uma equipe e, ao mesmo tempo, desenvolver uma parte do produto."
+      ]
+    },
+    "subtitulo": "Tecnologia assistiva para pessoas com Alzheimer",
+    "categoriaRotulo": "Tecnologia assistiva · Mobile · Web · Acessibilidade",
+    "tecnologiasCard": [
+      "Figma",
+      "HTML5",
+      "CSS3",
+      "JavaScript",
+      "GitHub Pages",
+      "Android"
+    ]
   },
   {
     "slug": "nossas-cores",
-    "nome": "Nossas Cores",
-    "resumo": "Aplicação web de catálogo e venda de tintas por acabamento, com cadastro, login, carrinho e MySQL.",
+    "nome": "NossasCores — Plataforma de Comercialização de Tintas",
+    "resumo": "Aplicação web de catálogo e venda de tintas por acabamento, criada pela nossa equipe na disciplina de Gestão Web da Etec. Prototipei o site no Canva, ajudei a desenvolver o front-end com HTML, CSS e JavaScript e organizei a documentação. Foi um dos meus primeiros projetos.",
     "destaque": null,
-    "categorias": ["Desenvolvimento Full Stack", "Desenvolvimento Frontend", "Desenvolvimento Backend", "Banco de Dados"],
-    "tecnologias": ["Node.js", "Express", "MySQL", "EJS", "HTML", "CSS", "JavaScript"],
-    "tipo": ["academico"],
+    "categorias": [
+      "Desenvolvimento Full Stack",
+      "Desenvolvimento Frontend",
+      "Banco de Dados",
+      "UI/UX Design"
+    ],
+    "tecnologias": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "EJS",
+      "Node.js",
+      "Express",
+      "MySQL",
+      "SQL",
+      "Canva",
+      "Netlify",
+      "Git",
+      "GitHub"
+    ],
+    "tipo": [
+      "academico"
+    ],
     "equipe": true,
-    "status": null,
-    "origem": "Gestão de Conteúdo Web — Etec Albert Einstein",
+    "status": "Versão web publicada",
+    "origem": "Gestão Web — Etec Albert Einstein",
     "conquistas": [],
     "links": {
       "github": "https://github.com/nanda-marques/nossasCores",
-      "deploy": "https://nossascores.netlify.app/",
-      "figma": null
+      "deploy": "https://nossascores.netlify.app/"
     },
     "imagens": [
-      { "src": "img/projetos/nossascores-1.webp", "alt": "Página inicial da loja de tintas Nossas Cores", "real": true },
-      { "src": "img/projetos/nossascores-2.webp", "alt": "Catálogo de tintas por categoria de acabamento", "real": true }
+      {
+        "src": "img/projetos/nossascores-1.webp",
+        "alt": "Página inicial da loja de tintas NossasCores"
+      },
+      {
+        "src": "img/projetos/nossascores-2.webp",
+        "alt": "Catálogo de tintas por categoria de acabamento"
+      },
+      {
+        "src": "img/projetos/nossascores-3.webp",
+        "alt": "Tela de cadastro de usuário"
+      },
+      {
+        "src": "img/projetos/nossascores-4.webp",
+        "alt": "Tela de login"
+      },
+      {
+        "src": "img/projetos/nossascores-5.webp",
+        "alt": "Carrinho de compras"
+      }
     ],
     "detalhes": {
-      "contexto": "Projeto de prática da disciplina Gestão de Conteúdo Web, na Etec Albert Einstein.",
-      "problema": null,
-      "objetivo": "Apresentar e comercializar tintas com navegação por categorias de acabamento.",
-      "fontes": [],
-      "metodologia": "Servidor Node.js/Express com páginas EJS e persistência em MySQL.",
-      "tratamento": [],
-      "arquitetura": "fullstack",
-      "funcionalidades": ["Catálogo por acabamento (fosca, semibrilho, brilho, acetinada, emborrachada)", "Cadastro e login", "Carrinho de compras", "Integração com MySQL"],
-      "calculos": [],
-      "contribuicao": "Projeto em equipe com Matheus Bonfim Batista e Fernanda Marques. A divisão individual não está detalhada no repositório.",
-      "resultados": null,
-      "limitacoes": [],
-      "aprendizados": ["Rotas, templates e banco relacional em uma aplicação completa"]
-    }
+      "contexto": "Projeto da disciplina de Gestão Web, na Etec Albert Einstein. Desenvolvemos uma aplicação para apresentar e vender tintas, com catálogo por acabamento e as etapas principais da experiência de compra. Foi um dos primeiros projetos em que a gente prototipou antes de programar.",
+      "objetivo": "Aplicar desenvolvimento web, integração com banco de dados, organização de conteúdo e construção de interfaces.",
+      "contribuicao": "Prototipação no Canva, desenvolvimento colaborativo do front-end e documentação. O back-end e o banco de dados ficaram com outros integrantes (Matheus Bonfim Batista e Fernanda Marques).",
+      "minhaStack": [
+        "Canva",
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "Git",
+        "GitHub"
+      ],
+      "atuacao": [
+        {
+          "titulo": "Prototipação",
+          "texto": "Na época eu ainda não conhecia o Figma, então planejei o site no Canva: estrutura das páginas, layout, elementos da interface e a apresentação do catálogo. Esses protótipos viraram a referência para a implementação."
+        },
+        {
+          "titulo": "Front-end",
+          "texto": "Participei do desenvolvimento das interfaces com HTML5, CSS3 e JavaScript, implementando os layouts prototipados e organizando os elementos e o conteúdo das páginas."
+        },
+        {
+          "titulo": "Documentação",
+          "texto": "Organizei a documentação, as informações sobre a aplicação e ajudei a preparar a entrega."
+        }
+      ],
+      "etapas": [
+        {
+          "nome": "Planejamento",
+          "resumo": "Ideia e páginas",
+          "texto": "Definição das páginas e do que o site precisava ter."
+        },
+        {
+          "nome": "Protótipo",
+          "resumo": "Canva",
+          "texto": "Layout das páginas desenhado no Canva antes do código."
+        },
+        {
+          "nome": "Front-end",
+          "resumo": "HTML, CSS e JS",
+          "texto": "Implementação colaborativa dos layouts prototipados."
+        },
+        {
+          "nome": "Integração",
+          "resumo": "Node.js e MySQL",
+          "texto": "Ligação das páginas com o servidor e o banco de dados, feita pela equipe."
+        },
+        {
+          "nome": "Publicação",
+          "resumo": "Documentação e deploy",
+          "texto": "Documentação do projeto e publicação da versão web."
+        }
+      ],
+      "funcionalidadesNota": "Entregas da equipe.",
+      "funcionalidades": [
+        "Página inicial e catálogo de produtos",
+        "Categorias por acabamento: fosca, semibrilho, brilho, acetinada e emborrachada",
+        "Cadastro e login de usuários",
+        "Carrinho de compras",
+        "Integração com MySQL"
+      ],
+      "resultados": "A versão web está publicada no Netlify. As funcionalidades que dependem do servidor e do banco podem não estar todas disponíveis nessa versão.",
+      "stack": [
+        {
+          "grupo": "Front-end",
+          "itens": [
+            "HTML5",
+            "CSS3",
+            "JavaScript",
+            "EJS"
+          ]
+        },
+        {
+          "grupo": "Back-end e banco",
+          "itens": [
+            "Node.js",
+            "Express",
+            "MySQL",
+            "SQL"
+          ]
+        },
+        {
+          "grupo": "Prototipação, versionamento e publicação",
+          "itens": [
+            "Canva",
+            "Git",
+            "GitHub",
+            "Netlify"
+          ]
+        }
+      ],
+      "aprendizados": [
+        "Que uma aplicação não começa pelo código: começa pelo planejamento e pela definição das interfaces.",
+        "Foi um dos primeiros contatos com design de interfaces e um dos projetos mais divertidos do curso técnico."
+      ]
+    },
+    "categoriaRotulo": "Web · E-commerce · UI Design",
+    "tecnologiasCard": [
+      "Canva",
+      "HTML5",
+      "CSS3",
+      "JavaScript",
+      "Node.js",
+      "MySQL"
+    ]
   },
   {
     "slug": "agendamento-sus",
-    "nome": "Agendamento SUS",
-    "resumo": "Protótipo acadêmico de plataforma inclusiva para escolher um atendimento, marcar horário e acompanhar agendamentos.",
+    "nome": "Agendamento SUS — Plataforma Digital Inclusiva",
+    "resumo": "Protótipo acadêmico que nossa equipe criou na Etec para simular o agendamento de consultas e serviços de saúde, inspirado no SUS, com fluxos simples para diferentes níveis de familiaridade com tecnologia. Fiquei com a documentação, a organização das informações e o deploy no GitHub Pages.",
     "destaque": null,
-    "categorias": ["Desenvolvimento Frontend", "Impacto Social"],
-    "tecnologias": ["HTML", "CSS", "JavaScript", "GitHub Pages"],
-    "tipo": ["academico"],
+    "categorias": [
+      "Desenvolvimento Frontend",
+      "Impacto Social"
+    ],
+    "tecnologias": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Git",
+      "GitHub Pages",
+      "GitHub"
+    ],
+    "tipo": [
+      "academico"
+    ],
     "equipe": true,
-    "status": "Protótipo acadêmico",
-    "origem": "Atividade final de UDIAD",
+    "status": "Protótipo funcional publicado",
+    "origem": "UDIAD — Etec Albert Einstein",
     "conquistas": [],
     "links": {
       "github": "https://github.com/Manuellasantos/Agendamento-sus",
-      "deploy": "https://manuellasantos.github.io/Agendamento-sus/",
-      "figma": null
+      "deploy": "https://manuellasantos.github.io/Agendamento-sus/"
     },
     "imagens": [
-      { "src": "img/projetos/sus-1.webp", "alt": "Prévia da plataforma de agendamento de consultas e serviços", "real": true }
+      {
+        "src": "img/projetos/sus-1.webp",
+        "alt": "Prévia da plataforma de agendamento de consultas e serviços"
+      }
     ],
     "detalhes": {
-      "contexto": "Atividade final de UDIAD: criar um protótipo funcional de um serviço ou solução digital inclusiva.",
-      "problema": null,
-      "objetivo": "Permitir que a pessoa escolha o atendimento, marque o horário e acompanhe seus agendamentos.",
-      "fontes": [],
-      "metodologia": null,
-      "tratamento": [],
-      "arquitetura": "frontend",
-      "funcionalidades": ["Escolha do tipo de atendimento", "Marcação de horário", "Acompanhamento de agendamentos"],
-      "calculos": [],
-      "contribuicao": "Projeto em equipe com Matheus Bonfim Batista e Fernanda Marques.",
-      "resultados": null,
-      "limitacoes": ["Protótipo acadêmico sem integração com os sistemas oficiais do SUS"],
-      "aprendizados": ["Pensar inclusão digital no fluxo de um serviço público"]
-    }
+      "contexto": "Atividade final da disciplina de UDIAD, na Etec Albert Einstein: criar um protótipo funcional de um serviço ou solução digital inclusiva. Nossa equipe escolheu uma plataforma de agendamento de consultas e serviços de saúde, inspirada no contexto do SUS.",
+      "objetivo": "Explorar como uma interface digital pode deixar o acesso a serviços mais organizado e intuitivo, inclusive para quem tem pouca familiaridade com tecnologia.",
+      "contribuicao": "Documentação, organização das informações e deploy. O desenvolvimento das funcionalidades foi feito pelos outros integrantes (Matheus Bonfim Batista e Fernanda Marques).",
+      "minhaStack": [
+        "GitHub Pages"
+      ],
+      "atuacao": [
+        {
+          "titulo": "Documentação",
+          "texto": "Minha parte foi complementar ao desenvolvimento técnico. Organizei e estruturei a documentação, as informações sobre objetivos e funcionalidades e os dados técnicos, ajudei a revisar e padronizar o material e apoiei a preparação da entrega."
+        },
+        {
+          "titulo": "Deploy",
+          "texto": "Publiquei o protótipo no GitHub Pages."
+        }
+      ],
+      "secoes": [
+        {
+          "titulo": "Inclusão e acessibilidade",
+          "texto": [
+            "O projeto buscou clareza, informações bem organizadas, fluxos simples e boa usabilidade. São objetivos de design, não uma certificação formal de acessibilidade."
+          ]
+        }
+      ],
+      "funcionalidadesNota": "Entregas da equipe.",
+      "funcionalidades": [
+        "Escolha do tipo de consulta ou serviço",
+        "Escolha do horário",
+        "Simulação do agendamento",
+        "Acompanhamento dos agendamentos",
+        "Navegação simplificada"
+      ],
+      "resultados": "Protótipo funcional publicado no GitHub Pages.",
+      "stack": [
+        {
+          "grupo": "Front-end",
+          "itens": [
+            "HTML5",
+            "CSS3",
+            "JavaScript"
+          ]
+        },
+        {
+          "grupo": "Versionamento e publicação",
+          "itens": [
+            "Git",
+            "GitHub",
+            "GitHub Pages"
+          ]
+        }
+      ],
+      "limitacoes": [
+        "Protótipo acadêmico: os agendamentos são simulados e não há integração com o SUS nem com sistemas do governo."
+      ]
+    },
+    "categoriaRotulo": "Web · HealthTech · Acessibilidade"
   }
 ]

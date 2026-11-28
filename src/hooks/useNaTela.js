@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 
-// diz se o elemento está aparecendo na tela
+// verifica se o elemento está na tela
 export function useNaTela({ umaVez = true, margem = '0px 0px -12% 0px', limiar = 0 } = {}) {
   const ref = useRef(null)
   const [visivel, setVisivel] = useState(false)

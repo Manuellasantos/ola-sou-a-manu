@@ -14,7 +14,7 @@ import {
   statusDisponiveis,
   tecnologiasDisponiveis,
 } from '../../services/filters'
-import Capitulo from '../Capitulo'
+import TituloSecao from '../TituloSecao'
 import CardProjeto from '../CardProjeto'
 import { Rasgo } from '../Colagem'
 import Icone from '../Icone'
@@ -24,7 +24,7 @@ const TECNOLOGIAS = tecnologiasDisponiveis(projetosOrdenados)
 const STATUS = statusDisponiveis(projetosOrdenados)
 const DESTAQUES = projetosOrdenados.filter((p) => p.destaque)
 
-// embaralha a lista de projetos
+// embaralha os projetos
 function embaralhar(lista, semente) {
   const copia = [...lista]
   let s = semente
@@ -36,7 +36,7 @@ function embaralhar(lista, semente) {
   return copia
 }
 
-// anima os cards quando eles trocam de lugar
+// animação dos cards trocando de lugar
 function useFlip(gradeRef, dependencia, animar) {
   const posicoes = useRef(new Map())
   useLayoutEffect(() => {
@@ -63,6 +63,7 @@ function useFlip(gradeRef, dependencia, animar) {
   }, [dependencia, gradeRef, animar])
 }
 
+// meus projetos
 export default function Projetos() {
   const { animar } = usePreferencias()
   const [ref, visivel] = useNaTela()
@@ -79,7 +80,7 @@ export default function Projetos() {
 
   useFlip(gradeRef, resultado.map((p) => p.slug).join(), animar)
 
-  // troca a ordem dos projetos quando o brasão aparece
+  // passagem secreta (corvinal)
   useEffect(() => {
     const abrir = () => {
       setPassagem((n) => n + 1)
@@ -98,9 +99,9 @@ export default function Projetos() {
   return (
     <section id="projetos" className="section projetos" aria-labelledby="proj-titulo">
       <div className={`wrap reveal ${visivel ? 'is-visible' : ''}`} ref={ref}>
-        <Capitulo numero="05" id="proj-titulo">
+        <TituloSecao numero="05" id="proj-titulo">
           Meus <span className="destaque">projetos</span>
-        </Capitulo>
+        </TituloSecao>
 
         <div ref={palcoRef}>
           <Moonwalk disparar={palcoVisivel}>

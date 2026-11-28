@@ -1,4 +1,4 @@
-// salva e lê as preferências no navegador
+// preferências salvas no navegador
 const PREFIXO = 'manu-portfolio:'
 
 export function ler(chave, padrao) {

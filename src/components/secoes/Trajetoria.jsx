@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { useNaTela } from '../../hooks/useNaTela'
 import { perfil, projetoPorSlug } from '../../services/data'
-import Capitulo from '../Capitulo'
+import TituloSecao from '../TituloSecao'
 import Icone from '../Icone'
 import { Estrela } from '../Colagem'
 
@@ -18,7 +18,8 @@ const TIPOS = {
 
 const EH_CONQUISTA = (t) => t.tipo === 'conquista' || t.tipo === 'hackathon'
 
-export default function Caminho() {
+// trajetória
+export default function Trajetoria() {
   const [ref, visivel] = useNaTela()
   const linha = perfil.trajetoria.filter((t) => !EH_CONQUISTA(t))
   const conquistas = perfil.trajetoria.filter(EH_CONQUISTA)
@@ -27,9 +28,9 @@ export default function Caminho() {
   return (
     <section id="trajetoria" className="section trajetoria-secao" aria-labelledby="traj-titulo">
       <div className={`wrap reveal ${visivel ? 'is-visible' : ''}`} ref={ref}>
-        <Capitulo numero="03" id="traj-titulo">
+        <TituloSecao numero="03" id="traj-titulo">
           Minha <span className="destaque">trajetória</span>
-        </Capitulo>
+        </TituloSecao>
 
         <div className="trajetoria">
           <ol className="caminho">

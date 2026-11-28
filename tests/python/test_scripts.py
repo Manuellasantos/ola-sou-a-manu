@@ -65,6 +65,4 @@ def test_arte_resumo_github(tmp_path, monkeypatch):
     )
     monkeypatch.setattr(gerar_arte, "PASTA_PUBLICA", tmp_path)
     resumo = gerar_arte.resumo_github()
-    assert resumo["linguagens"][0] == ["CSS", 8]
-    assert resumo["acumulado"] == [1, 3]
     assert resumo["semana"] == [["Seg", 2]]

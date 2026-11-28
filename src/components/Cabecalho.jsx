@@ -6,6 +6,7 @@ import { tocar } from '../services/audio'
 import Icone from './Icone'
 import MenuAcessibilidade from './MenuAcessibilidade'
 
+// menu de navegação
 export default function Cabecalho() {
   const { prefs, atualizar } = usePreferencias()
   const [menuAberto, setMenuAberto] = useState(false)

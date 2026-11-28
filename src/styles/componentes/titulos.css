@@ -1,0 +1,32 @@
+/* títulos de seção */
+.titulo-secao {
+  position: relative;
+  margin-bottom: clamp(24px, 4vw, 48px);
+}
+.titulo-secao__numero {
+  display: inline-block;
+  padding: 3px 12px;
+  border: 2px solid var(--text);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  transform: rotate(-4deg);
+  margin-bottom: 14px;
+}
+.titulo-secao__titulo {
+  font-size: clamp(2.6rem, 8vw, 6rem);
+  font-weight: 800;
+  line-height: 0.95;
+  margin: 0;
+  max-width: 14ch;
+}
+.titulo-secao__nota {
+  margin: 10px 0 0;
+  transform: rotate(-2deg);
+}
+.secao-intro {
+  font-size: 1.15rem;
+  max-width: 56ch;
+  color: var(--text-2);
+  margin-bottom: 36px;
+}

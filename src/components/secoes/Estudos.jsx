@@ -1,20 +1,21 @@
 import { Link } from 'react-router-dom'
 import BorboletaKmeans from '../../animations/BorboletaKmeans'
 import { useNaTela } from '../../hooks/useNaTela'
-import { perfil } from '../../services/data'
-import Capitulo from '../Capitulo'
+import { perfil, projetoPorSlug } from '../../services/data'
+import TituloSecao from '../TituloSecao'
 import { AguaViva, SetaMao } from '../Colagem'
 import Pipeline from '../Pipeline'
 
+// o que estou estudando
 export default function Estudos() {
   const [ref, visivel] = useNaTela()
 
   return (
     <section id="estudos" className="section estudos-secao" aria-labelledby="estudos-titulo">
       <div className={`wrap reveal ${visivel ? 'is-visible' : ''}`} ref={ref}>
-        <Capitulo numero="07" id="estudos-titulo">
+        <TituloSecao numero="07" id="estudos-titulo">
           O que estou <span className="destaque">estudando</span>
-        </Capitulo>
+        </TituloSecao>
         <div className="estudos__pesquisa folha">
           <AguaViva className="estudos__agua-viva" />
           <p className="mao">iniciação científica, em andamento</p>
@@ -41,7 +42,7 @@ export default function Estudos() {
             <p>
               No Voebem, os dados de mais de 1 milhão de voos da ANAC passam por três camadas antes de virar dashboard. Clica em cada uma.
             </p>
-            <Pipeline tipo="medalhao" />
+            <Pipeline etapas={projetoPorSlug('voebem').detalhes.etapas} />
             <Link className="btn btn-sm" to="/projeto/voebem">
               ver o projeto Voebem
             </Link>

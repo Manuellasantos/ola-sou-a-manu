@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { usePreferencias } from '../hooks/usePreferencias'
 import { tocar } from '../services/audio'
 
-// dançarino fazendo moonwalk e puxando o painel de destaques
+// moonwalk
 
 const COXA = 34
 const CANELA = 34
@@ -17,11 +17,11 @@ function joelho(qx, qy, tx, ty) {
   const d = Math.min(Math.hypot(dx, dy), COXA + CANELA - 0.01)
   const base = Math.atan2(dy, dx)
   const a = Math.acos((COXA * COXA + d * d - CANELA * CANELA) / (2 * COXA * d))
-  // calcula a posição do joelho
+  // posição do joelho
   return [qx + COXA * Math.cos(base - a), qy + COXA * Math.sin(base - a)]
 }
 
-// calcula a posição do pé em cada momento do passo
+// posição do pé
 function pe(fase) {
   if (fase < 0.5) {
     // pé no chão deslizando para trás
@@ -120,9 +120,9 @@ export default function Moonwalk({ disparar, children }) {
     if (!animar) setProgresso(1)
   }, [animar])
 
-  // deixa o movimento mais suave
+  // suavizando o movimento
   const suave = progresso < 1 ? 1 - Math.pow(1 - progresso, 2.2) : 1
-  const fora = 100 - suave * 100 // quanto do painel ainda está fora da tela
+  const fora = 100 - suave * 100 // parte do painel fora da tela
 
   return (
     <div className="moonwalk" ref={palco}>

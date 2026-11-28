@@ -1,0 +1,142 @@
+/* trajetória */
+.trajetoria {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: clamp(32px, 5vw, 72px);
+  align-items: start;
+}
+.caminho {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  position: relative;
+}
+.caminho::before {
+  content: '';
+  position: absolute;
+  left: clamp(84px, 14vw, 150px);
+  top: 10px;
+  bottom: 0;
+  border-left: 3px solid var(--preto);
+}
+.caminho__fase {
+  display: grid;
+  grid-template-columns: clamp(70px, 12vw, 130px) 1fr;
+  gap: clamp(28px, 4vw, 44px);
+  padding-bottom: 36px;
+}
+.caminho__ano {
+  font-size: clamp(1.15rem, 2.4vw, 1.8rem);
+  font-weight: 800;
+  text-align: right;
+  margin: 0;
+  position: sticky;
+  top: 90px;
+  align-self: start;
+}
+.caminho__itens {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 22px;
+}
+.caminho__item {
+  display: grid;
+  grid-template-columns: 30px 1fr;
+  gap: 14px;
+}
+.caminho__simbolo {
+  width: 30px;
+  height: 30px;
+  margin-left: -17px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--rosa);
+  border: 2px solid var(--preto);
+  color: var(--branco);
+  font-size: 0.8rem;
+}
+.caminho__item h4 {
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 1.1rem;
+  margin: 0 0 4px;
+  line-height: 1.3;
+}
+.caminho__item p {
+  margin: 0;
+  color: var(--text-2);
+}
+.caminho__meta {
+  color: var(--text-3) !important;
+}
+.caminho__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin-top: 6px !important;
+}
+.conquistas {
+  position: sticky;
+  top: 90px;
+  padding: 28px 24px;
+  background: var(--bg);
+  color: var(--text);
+  border: 2px solid var(--preto);
+  box-shadow: 6px 6px 0 var(--rosa);
+  transform: rotate(1.2deg);
+}
+.conquistas h3 {
+  font-size: clamp(1.7rem, 3vw, 2.3rem);
+  max-width: 10ch;
+}
+.conquistas ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 16px;
+}
+.conquistas li {
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  gap: 10px;
+}
+.conquistas li div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.conquistas li span:not(.conquistas__icone) {
+  color: var(--text-2);
+  font-size: 0.92rem;
+}
+.conquistas__icone {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--rosa-medio);
+  color: var(--preto);
+}
+.conquistas__icone svg {
+  width: 18px;
+}
+.conquistas__estrela {
+  width: 80px;
+  right: -26px;
+  top: -30px;
+}
+@media (max-width: 960px) {
+  .trajetoria {
+    grid-template-columns: 1fr;
+  }
+  .conquistas {
+    position: relative;
+    top: 0;
+    transform: none;
+  }
+}

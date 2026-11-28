@@ -54,7 +54,7 @@ def buscar(sessao: requests.Session, caminho: str, **params):
 
 
 def buscar_repositorios(sessao):
-    """Essa função lista todos os repositórios públicos do usuário."""
+    """Lista todos os repositórios públicos do usuário."""
     repos, pagina = [], 1
     while True:
         lote = buscar(sessao, f"/users/{USUARIO}/repos", per_page=100, page=pagina, type="owner")
@@ -65,7 +65,7 @@ def buscar_repositorios(sessao):
 
 
 def resumir_repo(sessao, repo: dict, externo: bool) -> dict:
-    """Essa função separa os campos usados na análise."""
+    """Separa os campos usados na análise."""
     linguagens = buscar(sessao, f"/repos/{repo['full_name']}/languages")
     return {
         "nome": repo["name"],

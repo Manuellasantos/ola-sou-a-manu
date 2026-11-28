@@ -1,0 +1,85 @@
+/* além da tecnologia */
+.alem-secao {
+  overflow: hidden;
+}
+.alem__abertura {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 700;
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  line-height: 1.1;
+  max-width: 20ch;
+  margin-bottom: 12px;
+}
+.alem__texto {
+  font-size: 1.12rem;
+  max-width: 60ch;
+}
+.mural {
+  list-style: none;
+  padding: 0;
+  margin: 40px 0 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 18px;
+}
+.mural__item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 18px 18px 16px;
+  background: var(--branco);
+  color: var(--preto);
+  border: 2px solid var(--preto);
+  box-shadow: 4px 4px 0 var(--preto);
+  transform: rotate(var(--g, -1.5deg));
+  transition: transform 0.35s var(--mola);
+}
+.mural__item:hover {
+  transform: rotate(0deg) translateY(-4px);
+}
+.mural__item--1 {
+  --g: 1.8deg;
+  background: var(--rosa-pastel);
+}
+.mural__item--2 {
+  --g: -2.4deg;
+  border-radius: 18px;
+}
+.mural__item--3 {
+  --g: 1deg;
+  background: var(--preto);
+  color: var(--off);
+  box-shadow: 4px 4px 0 var(--branco);
+}
+.mural__icone {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--rosa);
+  color: var(--branco);
+  border: 2px solid var(--preto);
+  margin-bottom: 6px;
+}
+.mural__icone svg {
+  width: 22px;
+}
+.mural__campo {
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  opacity: 0.75;
+}
+.mural__valor {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.25rem;
+  line-height: 1.2;
+}
+.alem__estrela {
+  width: 110px;
+  right: 4%;
+  top: 70px;
+}

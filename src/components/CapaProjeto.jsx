@@ -6,7 +6,7 @@ function hash(texto) {
   return Math.abs(h)
 }
 
-// mostra o print do projeto ou uma capa desenhada
+// capa do projeto
 export default function CapaProjeto({ projeto, grande = false }) {
   const imagem = projeto.imagens[0]
   if (imagem) {

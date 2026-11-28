@@ -5,7 +5,8 @@ import { useNaTela } from '../../hooks/useNaTela'
 import { perfil } from '../../services/data'
 import { Estrela } from '../Colagem'
 
-export default function Epilogo() {
+// contato
+export default function Contato() {
   const [ref, visivel] = useNaTela()
   const [copiado, setCopiado] = useState(false)
   const { email, github, linkedin, curriculo } = perfil.links

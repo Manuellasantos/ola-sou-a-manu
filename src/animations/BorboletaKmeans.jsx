@@ -13,12 +13,12 @@ function Ponto({ x, y, forma, cor }) {
   return <circle cx={x} cy={y} r="3.4" fill={cor} className="km__ponto" />
 }
 
-// borboleta que vira os pontos do k-means
+// borboleta + k-means
 export default function BorboletaKmeans() {
   const [ref, visivel] = useNaTela({ limiar: 0.3 })
   const { dados } = useDados('clusters', visivel)
   const { animar } = usePreferencias()
-  const [etapa, setEtapa] = useState(-1) // -1 mostra a borboleta, depois cada iteração
+  const [etapa, setEtapa] = useState(-1) // -1 = borboleta
 
   const total = dados?.passos.length ?? 0
 

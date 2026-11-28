@@ -1,5 +1,5 @@
 // título das seções
-export default function Capitulo({ numero, nota, id, children }) {
+export default function TituloSecao({ numero, nota, id, children }) {
   return (
     <header className="titulo-secao">
       <span className="titulo-secao__numero mono" aria-hidden="true">

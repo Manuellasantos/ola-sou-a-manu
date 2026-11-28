@@ -1,8 +1,5 @@
 {
   "nome": "Manuella Santos Cruz",
-  "apelido": "Manu",
-  "area": "Ciência de Dados · Engenharia de Dados · IA",
-  "local": "São Paulo, Brasil",
   "links": {
     "github": "https://github.com/Manuellasantos",
     "linkedin": "https://www.linkedin.com/in/manu-cruz-8439332b6/",
@@ -58,7 +55,8 @@
       "texto": "Técnico em Informática para Internet. Foi onde aprendi a programar de verdade: web, mobile, UX e muito trabalho em grupo.",
       "projetos": [
         "nossas-cores",
-        "memoria-viva"
+        "memoria-viva",
+        "agendamento-sus"
       ]
     },
     {
@@ -195,25 +193,21 @@
     ],
     [
       "Mora com",
-      "meus gatos e as vozes da minha cabeça"
+      "Meus gatos e minhas ideias"
     ],
     [
       "Fraqueza",
       "sorvete. Açaí, principalmente"
-    ],
-    [
-      "Fora da tela",
-      "leio, treino e aprendo coisa que não tem nada a ver com a minha área"
     ]
   ],
   "estudar": [
     "Machine Learning além da regressão linear: clustering, classificação e avaliação de modelos",
     "IA usada com responsabilidade (é o tema da minha iniciação científica)",
-    "Biologia e padrões da natureza, porque não consigo largar"
+    "Continuar me aprofundando em Python e SQL"
   ],
   "foto": null,
   "alem": {
     "abertura": "Mas nem só de código e dados vive uma pessoa!",
-    "texto": "Sou apaixonada por animais, principalmente gatos, e tenho uma curiosidade enorme por biologia e natureza, mesmo seguindo outro caminho profissional. No tempo livre eu leio (suspense, mistério e terror), pratico atividade física e aprendo coisas que não têm nada a ver com a minha área."
+    "texto": "Sou apaixonada por animais, principalmente gatos, e tenho uma curiosidade enorme por biologia e natureza. No tempo livre, gosto de ler, especialmente livros de terror e explorar assuntos que, mesmo não estando diretamente ligados à minha área, contribuem para ampliar minha visão de mundo e enriquecer minha formação profissional."
   }
 }
