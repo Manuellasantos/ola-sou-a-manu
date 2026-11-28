@@ -10,7 +10,6 @@ import coletar_github
 import gerar_arte
 import gerar_clusters
 import gerar_graficos
-import gerar_og
 import gerar_rede_habilidades
 import gerar_rosa
 import processar_github
@@ -19,7 +18,6 @@ import processar_github
 def main() -> int:
     etapas = [
         ("Rosa generativa", gerar_rosa.main),
-        ("Imagem de compartilhamento", gerar_og.main),
         ("Clustering (dados simulados)", gerar_clusters.main),
         ("Rede de habilidades", gerar_rede_habilidades.main),
     ]

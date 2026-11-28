@@ -769,14 +769,6 @@
         {
           "rotulo": "Vídeo de demonstração",
           "url": "https://youtu.be/kecfVl9KGLk?si=Eax3pLsHiRZ0gsAl"
-        },
-        {
-          "rotulo": "API",
-          "url": "https://black-in-tech.onrender.com"
-        },
-        {
-          "rotulo": "Swagger",
-          "url": "https://black-in-tech.onrender.com/docs"
         }
       ]
     },

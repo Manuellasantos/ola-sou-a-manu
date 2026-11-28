@@ -8,7 +8,8 @@ import { asset } from '../config/site'
 import { projetoPorSlug, projetosOrdenados } from '../services/data'
 import NaoEncontrada from './NaoEncontrada'
 
-function Bloco({ titulo, children, quando = true }) {
+// só aparece quando tem conteúdo
+function Bloco({ titulo, children, quando }) {
   if (!quando) return null
   return (
     <section className="detalhe__bloco">
@@ -39,7 +40,7 @@ const Tags = ({ itens }) => (
 // seção extra do projeto
 function Secao({ secao }) {
   return (
-    <Bloco titulo={secao.titulo}>
+    <Bloco titulo={secao.titulo} quando>
       {secao.texto?.map((t) => (
         <p key={t}>{t}</p>
       ))}

@@ -40,9 +40,9 @@ Preferi começar pela minha apresentação pessoal e trajetória, antes de mostr
 
 A principal referência visual foi o estilo scrapbook editorial. Escolhi combinar off-white, rosa e preto com letras recortadas, títulos serifados, estrelas, faixas animadas e texturas de papel.
 
-Como gosto muito de rosa, tanto da cor quanto da flor, incorporei esses elementos ao design sem deixar o site inteiramente rosa.
+Como rosa é minha cor preferida, incorporei a cor ao design sem deixar o site inteiramente rosa.
 
-Gráficos de dispersão, barras, linhas, matrizes de correlação e tabelas fazem parte das colagens. As capturas dos projetos são apresentadas em molduras de navegador e celular.
+As colagens também têm um pequeno gráfico de barras com as minhas contribuições por dia da semana. Os demais gráficos, como o calendário de contribuições, as linguagens e os repositórios ao longo do tempo, ficam na seção "Minhas análises". As capturas dos projetos são apresentadas em molduras de navegador e celular.
 
 Também incluí referências aos meus interesses pessoais, como gatos, suricatos, Harry Potter, Stephen King e Michael Jackson.
 
@@ -140,7 +140,6 @@ ola-sou-a-manu/
 │   ├── gerar_rede_habilidades.py
 │   ├── gerar_graficos.py
 │   ├── gerar_arte.py
-│   ├── gerar_og.py
 │   ├── gerar_tudo.py
 │   └── utils.py
 │
@@ -359,7 +358,7 @@ A proposta é apresentar visualmente o processo de agrupamento dos dados.
 
 ### Rede de habilidades
 
-As tecnologias são representadas por uma rede de conexões que relaciona cada ferramenta aos projetos em que foi utilizada.
+A rede mostra as tecnologias mais relevantes para o meu perfil e liga cada uma aos projetos em que ela aparece. A lista completa de tecnologias de cada projeto fica na página de detalhes.
 
 A organização dos elementos utiliza o algoritmo Fruchterman-Reingold, explorando relações entre os nós da rede.
 
@@ -377,7 +376,7 @@ Uma pequena aranha acompanha a interação e desce até a tecnologia selecionada
 | Faixas animadas | Início | Duas faixas inclinadas se movimentam em sentidos opostos. |
 | Água-viva | O que estou estudando | Movimento do sino e ondulação dos tentáculos. |
 
-A interação da Corvinal pode ser ativada digitando `corvinal` ou selecionando a opção correspondente no mural.
+A interação da Corvinal é ativada digitando `corvinal` em qualquer parte da página.
 
 As animações foram pensadas para não bloquear o acesso ao conteúdo. As animações das seções são acionadas quando entram na área visível da tela e respeitam as preferências de redução de movimento.
 
@@ -433,6 +432,8 @@ Para adicionar um novo projeto:
 ```bash
 python scripts/gerar_rede_habilidades.py
 ```
+
+A rede mostra apenas as tecnologias listadas em `RELEVANTES`, no início do script. Para que uma tecnologia nova apareça nela, inclua o nome nessa lista.
 
 Quando não existem capturas reais disponíveis, o projeto recebe uma capa conceitual identificada como ilustrativa.
 
@@ -564,4 +565,4 @@ Além de apresentar meus trabalhos, o portfólio se tornou mais um espaço para 
 
 ---
 
-*Todos nós flutuamos por aqui.* 🎈
+*Todos nós flutuamos por aqui.*
