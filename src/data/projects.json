@@ -506,7 +506,7 @@
       "extras": [
         {
           "rotulo": "Iniciativa beneficiada",
-          "url": "https://www.facebook.com/projetolavanderia/"
+          "url": "https://www.instagram.com/projetolavanderia/"
         }
       ]
     },
@@ -763,7 +763,7 @@
     ],
     "links": {
       "github": "https://github.com/Manuellasantos/Black-In-Tech",
-      "deploy": "https://app-bit-hack.vercel.app",
+      "deploy": "https://black-in-tech.vercel.app/login",
       "figma": "https://www.figma.com/design/p6GBPhw7npHPgL677gBYPR/App-Bit?node-id=0-1&t=Dlq1ElBtnjReEvM5-1",
       "extras": [
         {
